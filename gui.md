@@ -1,9 +1,5 @@
 # Workspace - tiles
 
- [Index](welcome.html)  
-
-------
-
 ### <a name="the-gui">The workspace</a>
 
 Provides a tiled workspace; based on three text panes; a graphics pane; and an html pane.
@@ -26,7 +22,7 @@ The text panes support drag and drop; you can drag a scheme script file for exam
 
 Scheme scripts are syntax highlighted and brackets are matched.
 
-[Keys](keys.html)
+[Keys](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Keys)
 
 **Not a file editor**
 
