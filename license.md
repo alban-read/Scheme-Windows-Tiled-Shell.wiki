@@ -20,7 +20,7 @@ http://win32-framework.sourceforge.net
 
 Licenses : this text is included; as is required; in the package with the application.
 
-Parts of the Application (c) Alban 2017-2020
+Parts of the Application (c) Alban 2017-2020 are Licensed under 2 Clause BSD licences.
 
 #### Composed of open source components listed under licenses below.
 
