@@ -46,9 +46,12 @@ This browser view is fully programmable; I do not recommend taking advantage of 
 
 #### <a name="image-pane">The image pane</a>
 
-This displays an image; created typically by scripts using the GDI+ based drawing functions.
+This displays an image; created typically by scripts using the Direct 2D based drawing functions.
 
 This pane exists as way to interactively test scripts that draw 2D images.
+
+Can also be used to create simple 2D games and animations.
+
 
 There are examples (fern, tree) in the scripts folder; if you drag and drop one onto the evaluator view; then evaluate it; they will draw a sample image.
 
