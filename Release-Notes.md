@@ -24,3 +24,15 @@ Latest version of Cisco Chez Scheme is 9.5.3
 
 - This app has been tested and built on Windows 10 versions *from the future*.
 - Using computer languages from the past.
+
+
+## Requirements
+
+Windows 10 latest version
+
+Edge Browser (from Beta Channel)
+
+Internet access (for documentation.)
+
+
+
