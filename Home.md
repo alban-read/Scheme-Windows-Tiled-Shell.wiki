@@ -2,7 +2,7 @@
 
 ### Topics
 
-[Workspace](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/gui.html)
+[Workspace](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/gui)
 
 [Graphics](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Direct-2D-Graphics-Pane)
 
