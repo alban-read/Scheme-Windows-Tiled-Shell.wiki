@@ -187,7 +187,7 @@ Obviously we can run more than one process; the scheme.exe file can run scripts;
 
 Stop killing the planet by running dog slow interpreters on cloud computing super clusters.
 
-![](environmentalism.png)
+![]https://github.com/alban-read/Scheme-Windows-Tiled-Shell/blob/master/docs/Environmentalism.PNG)
 
 
 
