@@ -2,7 +2,7 @@
 
 ### Topics
 
-(Graphics)[https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Direct-2D-Graphics-Pane]
+[Graphics](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Direct-2D-Graphics-Pane)
 
 
 ### Release Notes
