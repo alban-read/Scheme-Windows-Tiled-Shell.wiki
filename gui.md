@@ -38,9 +38,9 @@ This pane exists for application documentation (such as this document.)
 
 Selecting some text and pressing **shift-return** in the browser pane evaluates the selection.
 
-This browser view is fully programmable; I do not recommend taking advantage of this; there are better ways to drive a browser from scheme.  
+This browser view is potentially fully programmable; but is used here for online documentation. 
 
- [Index](welcome.html)  
+ 
 
 ------
 
@@ -61,8 +61,7 @@ Use the Direct2D library; a hardware accelerated; alpha blending graphics librar
 
 - Use Image Layout to display the graphics pane; your graphics commands will be displayed there.
 
- [Index](welcome.html)  
-
+ 
 
 
 ---
@@ -101,8 +100,7 @@ Lets not judge one other.
 - The text view zooms in and out; use control and mouse wheel.
 - The html view does the same.
 
- [Index](welcome.html)  
-
+ 
  
 
 ---
