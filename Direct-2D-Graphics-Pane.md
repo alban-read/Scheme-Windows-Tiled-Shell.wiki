@@ -1,9 +1,5 @@
 ## Direct 2D Image Pane 
 
- [Index](welcome.html)  
-
-
-
 #### <a name="image-pane">The image pane</a>
 
 Graphics commands can be used to draw lines and shapes that can be displayed in the image pane.
