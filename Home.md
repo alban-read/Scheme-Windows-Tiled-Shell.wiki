@@ -1,5 +1,10 @@
 ### Welcome to the Scheme-Windows-Tiled-Shell wiki!
 
+### Topics
+
+(Graphics)[https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Direct-2D-Graphics-Pane]
+
+
 ### Release Notes
 
 August 2020  "Leading Edge" edition.
