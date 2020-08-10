@@ -195,18 +195,5 @@ Assuming the step function does finish quickly; there is plenty of time left ove
 Only one scheme command runs at a time; commands from the evaluator have to sneak into the spare time available between steps
 
 
-
- <script>
-    function evaluate_selected_expression() {
-        var text = window.getSelection().toString();
-        text = text.replace(/[\u{0080}-\u{FFFF}]/gu, "");
-        console.log(text);
-        window.chrome.webview.postMessage('::eval:' + text);
-    }
-    document.addEventListener('keydown', function (event) {
-        if (event.code == 'Enter' && (event.shiftKey)) {
-            evaluate_selected_expression(); 
-        }
-    });
-</script>
+ 
 
