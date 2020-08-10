@@ -102,13 +102,7 @@ Note that whenever a large scheme program is running; it is also collecting garb
 
 There is a thread in the App that asks Scheme to tidy up periodically. 
 
-[contents](#contents)
-
-------
-
  
-
-------
 
 #### Working in the Workspace 
 
@@ -153,8 +147,7 @@ In the scheme library there is a function the GUI uses to evaluate an expression
 - This function is an interpreter; it evaluates each expression sent over from the expression evaluator window.
 - This evaluation happens each time in a new thread; so it does not block the windows UI for the App.
 
-[contents](#contents)
-
+ 
 ------
 
 #### Recompile this application
@@ -187,7 +180,7 @@ Obviously we can run more than one process; the scheme.exe file can run scripts;
 
 Stop killing the planet by running dog slow interpreters on cloud computing super clusters.
 
-![]https://github.com/alban-read/Scheme-Windows-Tiled-Shell/blob/master/docs/Environmentalism.PNG)
+![](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/blob/master/docs/Environmentalism.PNG)
 
 
 
