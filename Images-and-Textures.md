@@ -1,5 +1,4 @@
- [Index](welcome.html)  
-
+ 
 # Images and Textures 
 
 Sprites are the classic name of small images that can be moved around a screen.
@@ -93,16 +92,4 @@ https://github.com/alban-read/Scheme-Direct
 
 So once completed; you could package and run your final script in a single player window; instead of this entire workspace.
 
-<script>
-    function evaluate_selected_expression() {
-        var text = window.getSelection().toString();
-        text = text.replace(/[\u{0080}-\u{FFFF}]/gu, "");
-        console.log(text);
-        window.chrome.webview.postMessage('::eval:' + text);
-    }
-    document.addEventListener('keydown', function (event) {
-        if (event.code == 'Enter' && (event.shiftKey)) {
-            evaluate_selected_expression(); 
-        }
-    });
-</script>
+ 
