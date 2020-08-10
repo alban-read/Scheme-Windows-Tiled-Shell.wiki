@@ -1,5 +1,7 @@
 ### Welcome to the Scheme-Windows-Tiled-Shell wiki!
 
+This is the most modern actively maintained version of this application.
+
 ### Topics
 
 [Workspace](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/gui)
