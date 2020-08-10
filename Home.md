@@ -6,11 +6,10 @@
 
 [Graphics](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Direct-2D-Graphics-Pane)
 
-[Browser](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Browser)
+[Documentation Pane](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Browser)
 
+[Licenses](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/license)
  
-
-
 
 
 ### Release Notes
