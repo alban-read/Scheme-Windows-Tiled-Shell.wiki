@@ -12,4 +12,6 @@
  
 [Release Notes](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Release-Notes)
 
- 
+
+Up to date documentation is maintained online; some minimal documentation is available offline.
+
