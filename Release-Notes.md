@@ -1,8 +1,5 @@
+
 ## Release Notes
-
- [Index](welcome.html)  
-
-
 
 August 2020 minimal Direct2D "Leading Edge" edition.
 
