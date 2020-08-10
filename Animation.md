@@ -1,6 +1,8 @@
 ## Animation
 
-  [Index](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki)    [Timers](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Timers) [Textures](Images and Textures.html)
+ [Index](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki)   
+ [Timers](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Timers) 
+ [Textures](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Images and Textures)
 
 The general idea with computer animation is you show the viewer the latest frame and while they are looking at that, you draw the next one; behind the scenes.
 
