@@ -1,4 +1,4 @@
- [Index](welcome.html)  
+ [Index](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki)  
 
 ## Keys in the text panes
 
