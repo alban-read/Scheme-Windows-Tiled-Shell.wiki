@@ -20,16 +20,12 @@ http://win32-framework.sourceforge.net
 
 Licenses : this text is included; as is required; in the package with the application.
 
-Parts of the Application (c) Alban 2017-2020 are Licensed under 2 Clause BSD licences.
+Parts of the Application (c) Alban 2017-2020 are Licensed under Simplified 2 Clause BSD licences.
 
-#### Composed of open source components listed under licenses below.
+#### The application is Composed of open source components listed under licenses below.
 
 License
 This is open source software; composed of other open source software packages.
-
-------
-
-
 
 ------
 
@@ -316,6 +312,8 @@ OR PERFORMANCE OF THIS SOFTWARE.
 
 ------
 
-#### Thank you for respecting the license terms of the creators of open source software.   
+#### Thank you for respecting the license terms of the creators of open source software.
+   
+It seems that none of these licenses restrict the use of the software in any significant way.
 
 This text credits the various authors for their work; shows their licenses; does not constitute legal advice.
