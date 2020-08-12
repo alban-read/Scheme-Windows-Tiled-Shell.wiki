@@ -468,7 +468,8 @@ e.g. This is quicker
    (line-colour 0.0 1.0 1.0 1.0) 
    (fill-colour 0.0 1.0 0.0 0.5) 
    (batch-fill-ellipse 200.0 200.0 20.0 20.0)  
-   (batch-draw-ellipse 200.0 200.0 20.0 20.0))
+   (batch-draw-ellipse 200.0 200.0 20.0 20.0)))
+(show 1)
 
 ```
 Than this 
@@ -484,6 +485,7 @@ Than this
    (fill-colour 0.0 1.0 0.0 0.5) 
    (fill-ellipse 200.0 200.0 20.0 20.0)  
    (draw-ellipse 200.0 200.0 20.0 20.0))
+(show 1)
 
 ```
 Where it is natural to bundle together a set of related commands; using a lambda with draw-batch can be quicker.
