@@ -493,4 +493,19 @@ Than this
 ```
 Where it is natural to bundle together a set of related commands; using a lambda with draw-batch can be quicker.
 
- 
+This is also easy to apply.
+
+```Scheme
+(define drawcirc
+ (lambda (c) 
+  (draw-batch
+   (lambda()
+	(apply fill-colour (append (caddr c) (list 0.5)))
+	(apply line-colour (append (caddr c) (list 1.0)))
+        (apply batch-fill-ellipse (append (car c) (list 50.0 50.0)))
+	(apply batch-draw-ellipse (append (car c) (list 50.0 50.0)))))))
+``` 
+This small change saves a couple of percent of CPU and GPU time on my system; and that command only does two drawing operations.
+
+
+
