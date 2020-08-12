@@ -498,7 +498,7 @@ Where it is natural to bundle together a set of related commands; using a lambda
 This is also easy to apply.
 
 ```Scheme
-(define drawcirc
+(define drawcircle
  (lambda (c) 
   (draw-batch
    (lambda()
@@ -508,6 +508,8 @@ This is also easy to apply.
 	(apply batch-draw-ellipse (append (car c) (list 50.0 50.0)))))))
 ``` 
 This small change saves a couple of percent of CPU and GPU time on my system; and that command only does two drawing operations.
+
+Note that the batch versions of the drawing commands only work inside draw-batch and the regular commands; such as draw-rect do  not work inside draw-batch. Commands to set colours and pen-width happen to work in either setting.
 
 
 
