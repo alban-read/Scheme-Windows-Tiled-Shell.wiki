@@ -1,6 +1,10 @@
 ### Welcome to the Scheme-Windows-Tiled-Shell wiki!
 
-This is the most modern actively maintained version of this application.
+This is the most modern actively maintained version of this application; built for Windows 10 rather than Windows 7.
+
+It supports direct2D graphics; the new Edge/Chrome WebView2 and current sound libraries.
+
+The only downside is you need modern software and a dedicated graphics card.
 
 ### Topics
 
