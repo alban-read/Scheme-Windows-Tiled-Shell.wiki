@@ -14,7 +14,9 @@ These functions work on an 'offscreen' image in memory; the image pane is just a
 
 You can also create drawings and save them to a file; without showing them in the image pane.
 
-Windows includes a graphics library (Direct2D)  that provides these drawing functions.
+Windows includes a hardware accelerated graphics library (Direct2D) that provides drawing functions.
+
+You will enjoy this more if you have a decent graphics card.
 
 ####  Showing the image pane
 
