@@ -445,6 +445,47 @@ Draws the tree at once.
 
 ```
 
+### Batching commands 
 
+As direct 2D uses hardware acceleration; there is some overhead in just setting up the conversation with the graphics card.
+
+The standard commands for drawing and filling objects experience that overhead for each command.
+
+Batching a set of commands together; is faster.
+
+It is possible to draw "a batch of commands at once" 
+
+e.g. This is quicker
+
+```Scheme
+(draw-batch 
+ (lambda ()
+   (pen-width 2.1)
+   (line-colour 1.0 1.0 1.0 1.0) 
+   (fill-colour 1.0 1.0 0.0 0.5) 
+   (batch-fill-rect 100.0 100.0 200.0 200.0)  
+   (batch-draw-rect 100.0 100.0 200.0 200.0)  
+   (line-colour 0.0 1.0 1.0 1.0) 
+   (fill-colour 0.0 1.0 0.0 0.5) 
+   (batch-fill-ellipse 200.0 200.0 20.0 20.0)  
+   (batch-draw-ellipse 200.0 200.0 20.0 20.0))
+
+```
+Than this 
+
+```Scheme
+ (begin
+   (pen-width 2.1)
+   (line-colour 1.0 1.0 1.0 1.0) 
+   (fill-colour 1.0 1.0 0.0 0.5) 
+   (fill-rect 100.0 100.0 200.0 200.0)  
+   (draw-rect 100.0 100.0 200.0 200.0)  
+   (line-colour 0.0 1.0 1.0 1.0) 
+   (fill-colour 0.0 1.0 0.0 0.5) 
+   (fill-ellipse 200.0 200.0 20.0 20.0)  
+   (draw-ellipse 200.0 200.0 20.0 20.0))
+
+```
+Where it is natural to bundle together a set of related commands; using a lambda with draw-batch can be quicker.
 
  
