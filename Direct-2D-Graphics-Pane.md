@@ -450,10 +450,13 @@ Draws the tree at once.
 As direct 2D uses hardware acceleration; there is some overhead in just setting up the conversation with the graphics card.
 
 The standard commands for drawing and filling objects experience that overhead for each command.
+Each command runs in between BeginDraw() and EndDraw() in Direct2D.
 
-Batching a set of commands together; is faster.
+Batching a set of commands together; is faster. 
 
-It is possible to draw "a batch of commands at once" 
+The whole lambda runs between BeginDraw() and EndDraw().
+
+It is possible then to draw "a batch of commands at once" by using the batch versions of the commands inside a lambda passed to batch draw.
 
 e.g. This is quicker
 
