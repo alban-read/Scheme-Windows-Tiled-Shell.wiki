@@ -3,6 +3,7 @@
 
 August 2020 minimal Direct2D "Leading Edge" edition.
 
+- Added draw-batch and batch versions of the drawing commands.
 - Improved handling of escape key; putting safety above FPS.
 - Added sound support.
 - This version has been updated with the latest Win32++ library; and targets Windows 10 only.
