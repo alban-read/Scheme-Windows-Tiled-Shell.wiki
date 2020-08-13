@@ -116,6 +116,8 @@ When displaying the image view; a screen surface is also used; this is filled wi
 
 The circles are animated.
 
+Single stepping is a good way to check an animation works as expected and is error free.
+
 ## Automating the step function
 
 In the code above we see that each step of the animation (each frame created) is performed by circle-step.
@@ -136,19 +138,21 @@ You can run the sequence one step at a time; single stepping it; using shift-ret
 
 ```
 
-This loop runs enough steps to display part of the animation.
+This loop runs enough steps to display a part of the animation.
+
+## A "game loop"
 
 It is normal for an animation or a game; to have a game loop.
 
-The problem with running the steps in a loop is the timing of each frame will vary.
+The problem with running the steps in a regular scheme loop is the timing of each frame will vary.
 
-You can see this; when there are fewer circles the animation speeds up and they rush faster off the display.
+You can see this; when there are fewer circles the animation speeds up and they all rush faster off the display.
 
 The loop also prevents any other Scheme functions from running; killing off our interactivity.
 
 For this reason there is a repeating timer that can be used schedule the step function automatically.
 
-It also swaps the surfaces; *you must not use show inside the step function*; the step function always ends with an automatic show command.  
+This also swaps the surfaces; *you must not use show inside the step function*; the step function always ends with an automatic show command.  
 
 ```Scheme
 ;; wait 1000ms run every 60ms; swap and clear.
@@ -172,9 +176,9 @@ As  a rule the step function needs to be bare-bones; well-tested; simple and fas
 
 It is used to only run the animation; it should check for keys; update animation state.
 
-if there is an error; Scheme may well crash; since the error will be repeated N times a second.
+if there is an error; Scheme may well crash; since the error will be repeated many times a second.
 
-The step function needs to complete quickly (it has to be fast to draw many frames in a second.)
+The step function needs to complete quickly (it has to be extremely fast to draw many frames in a second.)
 
 ### Stopping 
 
@@ -196,6 +200,6 @@ Assuming the step function does finish quickly; there is plenty of time left ove
 
 Only one scheme command runs at a time; commands from the evaluator sneak into the spare time available between steps
 
-
+In practical terms; you can develop a game; changing its code in the evaluator; while it is running in the image pane; so using the timer function creates an effective illusion at least of multi-tasking.
  
 
