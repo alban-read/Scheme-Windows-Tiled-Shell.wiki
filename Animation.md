@@ -168,15 +168,17 @@ When running the circle animation in the viewer; you will probably run out of ci
   (newcircles 700))
 ```
 
-As  a rule the step function needs to be barebones; well-tested; simple and fast.
+As  a rule the step function needs to be bare-bones; well-tested; simple and fast.
 
 It is used to only run the animation; it should check for keys; update animation state.
 
-if there is an error; it may well crash; ***the escape key will not work.***
+if there is an error; Scheme may well crash; since the error will be repeated N times a second.
 
 The step function needs to complete quickly (it has to be fast to draw many frames in a second.)
 
 ### Stopping 
+
+Pressing the escape key will stop the timers.
 
 Setting the times to 0 causes the timer to be stopped :-
 
@@ -192,7 +194,7 @@ It is easier to type
 
 Assuming the step function does finish quickly; there is plenty of time left over to run other commands in-between; as above we could add more circles when we ran out.
 
-Only one scheme command runs at a time; commands from the evaluator have to sneak into the spare time available between steps
+Only one scheme command runs at a time; commands from the evaluator sneak into the spare time available between steps
 
 
  
