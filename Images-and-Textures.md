@@ -11,7 +11,7 @@ Transparency is critical to sprites; in this case the alpha channel is used; whe
 
 The image file formats understood are JPEG and PNG files.
 
-Loading a sprite from a file is straightforward.
+Loading a persistent sprite from a file is straightforward.
 
 ```Scheme
 (load-sprites "images/A1.png" 10)	
@@ -27,7 +27,9 @@ Using sprites to display small images is the normal way to work.
 
 You can also make a sprite by drawing into one.
 
-This allows you to create sprites from drawings or from other sprites loaded earlier.
+Sprites created this way; are not based on files; they are transient; and tied to the hardware.
+
+This allows you to create temporary sprites from drawings or from sprites loaded earlier.
 
 ```Scheme
 (make-sprite 50 80 80 
@@ -55,6 +57,16 @@ The sprite can then be drawn by displaying it on the screen with draw-sprite.
 Displaying the sprite; is now much more efficient than drawing the original ellipse was; meaning that it uses significantly less CPU time.
 
 You can compare the appearance and performance of circles and circles-sprites in the scripts folder.
+
+As mentioned these generated sprites are linked to the hardware and are transient; not linked to a file.
+
+They can only be created after an image pane has been created.
+
+They are tied to that image pane; if the image pane (render target) is released these also become invalid; and would need to be recreated.
+
+This is not typically a problem; but be aware of the behaviour if you close the graphics pane; and re-open it; these are gone.
+
+
 
 ### Drawing Sprites
 
