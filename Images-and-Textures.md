@@ -11,7 +11,7 @@ Transparency is critical to sprites; in this case the alpha channel is used; whe
 
 The image file formats understood are JPEG and PNG files.
 
-Loading a sprite from a file straightforward.
+Loading a sprite from a file is straightforward.
 
 ```Scheme
 (load-sprites "images/A1.png" 10)	
