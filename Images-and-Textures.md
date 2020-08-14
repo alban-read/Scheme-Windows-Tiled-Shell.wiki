@@ -19,7 +19,7 @@ Loading a sprite from a file straightforward.
 (show 1)	
 ```
 
-Will load a sprite into sprite bank 10 and display the whole thing.
+Will load a sprite into sprite bank #10 and display the whole thing.
 
 Using sprites to display small images is the normal way to work.
 
