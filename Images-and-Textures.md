@@ -3,13 +3,17 @@
 
 Sprites are the classic name of small images that can be moved around a screen.
 
-A sprite is loaded from a file into a memory bank and then displayed at a position on the screen.
+A sprite is loaded from a file into a "memory bank" and later displayed at a position on the screen.
 
-The image file formats understood are JPEG and PNG files.
+
 
 Transparency is critical to sprites; in this case the alpha channel is used; where 0.0 is transparent.
 
 ### Load Sprites
+
+The image file formats understood are JPEG and PNG files.
+
+Loading a sprite from a file straightforward.
 
 ```Scheme
 (load-sprites "c:/images/A1.png" 10)	
@@ -19,9 +23,43 @@ Transparency is critical to sprites; in this case the alpha channel is used; whe
 
 Will load a sprite into sprite bank 10 and display the whole thing.
 
+Using sprites to display small images is the normal way to work.
+
+### Make a sprite
+
+You can also make a sprite by drawing into one.
+
+This allows you to create sprites from drawings or from other sprites loaded earlier.
+
+```Scheme
+(make-sprite 50 80 80 
+	(lambda ()
+		(pen-width 2.0)
+		(fill-colour 
+			(random 1.0)(random 1.0)(random 1.0) 0.8)
+		(line-colour 
+			(random 1.0)(random 1.0)(random 1.0) 0.4)
+		(batch-fill-ellipse 40.0 40.0 38.0 38.0)
+		(batch-draw-ellipse 40.0 40.0 38.0 38.0)))
+```
+
+Makes a sprite (#50 in the sprite bank) and uses "batch" commands to draw an ellipse into the sprite.
+
+The lambda runs inside a single direct 2D draw operation; and the commands are redirected to draw onto the sprite.
+
+The sprite can then be drawn by displaying it on the screen with draw-sprite.
+
+```Scheme
+(clear-image 0.0 0.0 0.0 1.0)
+(draw-sprite 50 200.0 200.0)
+(show 1)
+```
+Displaying the sprite; is now much more efficient than drawing the original ellipse was; meaning that it uses significantly less CPU time.
+
+
 ### Drawing Sprites
 
-Sprites are drawn entirely (or partially from a sheet.)
+Sprites may be drawn entirely (or partially from a sheet.)
 
 ```Scheme
  (draw-sprite 10 100.0 100.0)
@@ -38,7 +76,7 @@ Direct2D can rotate and scale a sprite for us.
 
 ### Drawing from a sprite sheet
 
-The render-sprite function displays a sprite picked out from a sprite sheet.
+The render-sprite function displays a sprite "picked out" from a sprite sheet.
 
 You do this by choosing which part of the sheet to draw; and where to draw it.
 
@@ -48,15 +86,19 @@ For this you need the destination and the source rectangles.
 (render-sprite 
  	;; use sprite sheet in bank 12
  	12
- 	;; draw at 100.0,100.0 size 32.0, 32.0
+ 	;; draw at destination 100.0,100.0 size 32.0, 32.0
  	100.0 100.0 32.0 32.0 
-    ;; from 
-    130.0 130.0 128.0 128.0
+        ;; from source in sprite sheet
+        130.0 130.0 128.0 128.0
  	;;
  	1.0)
 ```
 
-A sprite sheet is a larger image; that contains many smaller images; typically but not required to be; in an orderly arrangement; imagine that you have an explosion to animate; and each frame is a 128 by 128 image. You can place them in single explosions.png file; on a 130 by 130 grid of rows and columns.
+A sprite sheet is a larger image; that contains many smaller images; typically but not required to be; in an consistent orderly arrangement.
+
+Imagine that you have an explosion to animate; and each frame is a 128 by 128 image. 
+
+You can place them in single explosions.png file; on a 130 by 130 grid of rows and columns.
 
 If the destination size is different to the source size; the image is scaled up or down.
 
@@ -82,9 +124,14 @@ This can be used inside a step function; to control a game with the keyboard.
 
 
 
+
+
+
+
+
 **Stand alone player**
 
-Actually using a game in the image pane; is not ideal; although it is nice for writing a game.
+Actually using a game in the image pane; is not an ideal user experience; although it is nice for writing a game.
 
 Note that if you do find yourself writing an interesting animation or game; there is a single window 'player' app that runs most of these same commands and also includes sound playback.
 
