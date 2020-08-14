@@ -7,7 +7,7 @@ A sprite is loaded from a file into a "memory bank" and later displayed at a pos
 
 Transparency is critical to sprites; in this case the alpha channel is used; where 0.0 is transparent.
 
-### Load Sprites
+### Load a Sprite
 
 The image file formats understood are JPEG and PNG files.
 
@@ -72,13 +72,13 @@ This is not typically a problem; but be aware of the behaviour if you close the 
 
 ### Drawing Sprites
 
-Sprites may be drawn entirely (or partially from a sheet.)
+Sprites may be drawn entirely (or partially drawn from a part of a "sprite sheet".)
 
 ```Scheme
  (draw-sprite 10 100.0 100.0)
 ```
 
-Will draw all of the sprite in bank 10 on the screen at position 100.0,100.0
+Will draw the full sprite in bank 10 on the screen at position 100.0,100.0
 
 Direct2D can rotate and scale a sprite for us.
 
@@ -93,7 +93,7 @@ The render-sprite function displays a sprite "picked out" from a sprite sheet.
 
 You do this by choosing which part of the sheet to draw; and where to draw it.
 
-For this you need the destination and the source rectangles.
+For this you need to provide the destination and the source rectangles.
 
 ```Scheme
 (render-sprite 
