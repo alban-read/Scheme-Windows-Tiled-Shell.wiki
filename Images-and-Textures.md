@@ -9,7 +9,7 @@ Transparency is critical to sprites; in this case the alpha channel is used; whe
 
 ### Load a Sprite
 
-The image file formats understood are JPEG and PNG files.
+The image file formats understood by the loader are JPEG and PNG files.
 
 Loading a persistent sprite from a file is straightforward.
 
