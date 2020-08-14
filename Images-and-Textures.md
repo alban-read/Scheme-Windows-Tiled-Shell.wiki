@@ -1,6 +1,8 @@
  
 # Images and Textures 
 
+These Sprites are tied to the hardware; ensure the image pane has been created; e.g. you can see it; when using these commands.
+
 Sprites are the classic name of small images that can be moved around a screen.
 
 A sprite is loaded from a file into a "memory bank" and later displayed at a position on the screen.
@@ -11,7 +13,7 @@ Transparency is critical to sprites; in this case the alpha channel is used; whe
 
 The image file formats understood by the loader are JPEG and PNG files.
 
-Loading a persistent sprite from a file is straightforward.
+Loading a sprite from a file is straightforward.
 
 ```Scheme
 (load-sprites "images/A1.png" 10)	
@@ -27,9 +29,7 @@ Using sprites to display small images is the normal way to work.
 
 You can also make a sprite by drawing into one.
 
-Sprites created this way; are not based on files; they are transient; and tied to the hardware.
-
-This allows you to create temporary sprites from drawings or from sprites loaded earlier.
+This allows you to create sprites from drawings or from other sprites loaded earlier.
 
 ```Scheme
 (make-sprite 50 80 80 
@@ -60,13 +60,13 @@ Displaying the sprite; is now much more efficient than drawing the original elli
 
 You can compare the appearance and performance of circles and circles-sprites in the scripts folder.
 
-As mentioned these generated sprites are linked to the hardware and are transient; not linked to a file.
+As mentioned sprites are linked to the graphics hardware and are transient.
 
 They can only be created after an image pane has been created.
 
-They are tied to that image pane; if the image pane (render target) is released these also become invalid; and would need to be recreated.
+They are tied to that image pane; if the image pane (render target) is released these also become invalid; and need to be recreated/reloaded.
 
-This is not typically a problem; but be aware of the behaviour if you close the graphics pane; and re-open it; these are gone.
+This is not typically a problem; but be aware of the behaviour if you close a graphics pane; and re-open it; these are gone.
 
 
 
