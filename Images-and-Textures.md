@@ -5,8 +5,6 @@ Sprites are the classic name of small images that can be moved around a screen.
 
 A sprite is loaded from a file into a "memory bank" and later displayed at a position on the screen.
 
-
-
 Transparency is critical to sprites; in this case the alpha channel is used; where 0.0 is transparent.
 
 ### Load Sprites
@@ -16,7 +14,7 @@ The image file formats understood are JPEG and PNG files.
 Loading a sprite from a file straightforward.
 
 ```Scheme
-(load-sprites "c:/images/A1.png" 10)	
+(load-sprites "images/A1.png" 10)	
 (draw-sprite 10 100.0 100.0)
 (show 1)	
 ```
