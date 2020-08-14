@@ -54,6 +54,7 @@ The sprite can then be drawn by displaying it on the screen with draw-sprite.
 ```
 Displaying the sprite; is now much more efficient than drawing the original ellipse was; meaning that it uses significantly less CPU time.
 
+You can compare the appearance and performance of circles and circles-sprites in the scripts folder.
 
 ### Drawing Sprites
 
@@ -119,12 +120,6 @@ Which returns an association list; the recent field is how long ago the key was 
 The other items are fairly self evident.
 
 This can be used inside a step function; to control a game with the keyboard.
-
-
-
-
-
-
 
 
 **Stand alone player**
