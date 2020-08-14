@@ -47,7 +47,9 @@ Makes a sprite (#50 in the sprite bank) and uses "batch" commands to draw an ell
 
 The lambda runs inside a single direct 2D draw operation; and the commands are redirected to draw onto the sprite.
 
-The sprite can then be drawn by displaying it on the screen with draw-sprite.
+### Draw Sprites
+
+A sprite can be drawn by displaying it on the screen with draw-sprite.
 
 ```Scheme
 (clear-image 0.0 0.0 0.0 1.0)
@@ -112,6 +114,23 @@ Imagine that you have an explosion to animate; and each frame is a 128 by 128 im
 You can place them in single explosions.png file; on a 130 by 130 grid of rows and columns.
 
 If the destination size is different to the source size; the image is scaled up or down.
+
+### Free Sprites
+
+Sprites take up memory in their respective data banks.
+
+You can let them all go with 
+
+```Scheme
+(free-sprites)
+```
+
+Or let one go; with 
+
+```Scheme
+(free-sprite 10)
+```
+
 
 ### Keyboard 
 
