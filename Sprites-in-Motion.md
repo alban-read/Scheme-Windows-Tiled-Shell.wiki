@@ -258,6 +258,20 @@ Before we draw the scene.
 ```
 The movement is now checked.
 
+Be nice to animate the enemy ships a little.
+
+These deserve to be animated individually rather than as a row.
+
+So we need to track them; perhaps in a list.
+
+First lets define an enemy by creating a new-enemy.
+
+```Scheme
+(define new-enemy 
+  (lambda (x y xn yn s f)
+   (list (list (list x y) (list xn yn)) s f)) 
+
+
 
 
 
