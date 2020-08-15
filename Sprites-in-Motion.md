@@ -43,7 +43,7 @@ Arranging things into functions helps.
 
 (define draw-invaders 
  (lambda (x y)
-   (for x-pos from x1 to 700.0 step 88.0
+   (for x-pos from x to 700.0 step 88.0
 	(draw-scaled-rotated-sprite
 		20 x-pos y 0.0 0.65))))
 
