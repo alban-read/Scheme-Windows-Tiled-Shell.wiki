@@ -16,6 +16,14 @@ Refer to:
 
 http://win32-framework.sourceforge.net  
 
+### Art Work attribution.
+
+I very much like the style of the aliens and ships; used in the 2D graphics examples; these were created by Carlos Alface.
+Thanks so much for sharing them free of charge.
+blog: http://carlosalface.blogspot.pt/
+A lot of 2D game related art work can be found at OpenGameArt.Org.
+
+
 ------
 
 Licenses : this text is included; as is required; in the package with the application.
