@@ -139,18 +139,12 @@ In english
 
 It makes sense to write a function to check for the keys we can add more checks later.
 
+To recap a bit our program now looks like this 
+
 
 ```Scheme 
 
-(define check-keys
-  (lambda (keys)
-    (when (and (< (cdr (assq 'recent keys)) 50)
-               (cdr (assq 'left keys)))
-      (set! h-x (- h-x 1.0)))
-    (when (and (< (cdr (assq 'recent keys)) 50)
-               (cdr (assq 'right keys)))
-      (set! h-x (+ h-x 1.0)))))
-
+;; example 1 - move hero with arrow keys.
 
 (define h-x 400.0)
 
@@ -181,7 +175,6 @@ It makes sense to write a function to check for the keys we can add more checks 
    (draw-invaders ix iy)
    (draw-hero hx)))
 
-
 (define check-keys
   (lambda (keys)
     (when (and (< (cdr (assq 'recent keys)) 50)
@@ -191,10 +184,15 @@ It makes sense to write a function to check for the keys we can add more checks 
                (cdr (assq 'right keys)))
       (set! h-x (+ h-x 1.0)))))
 
+(load-all-sprites)
+
 (define game-step 
   (lambda ()
    (check-keys (graphics-keys))
    (draw-scene h-x 100.0 20.0))) 
+
+(game-step)(show 0)
+
 
 ```
 
