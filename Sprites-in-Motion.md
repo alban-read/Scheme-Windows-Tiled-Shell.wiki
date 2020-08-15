@@ -201,15 +201,15 @@ We have a definition for game-step that moves the hero when the arrow keys are p
 To test this we place game step into a timer so it gets repeated every 60 ms.
 
 ```Scheme
-(set-every-function 1000 60 1 
+(set-every-function 1000 33 0 
 		(lambda ()
 		  (game-step)(gc)))
 ```
-This really appears to do nothing; however it is redrawing the scene every 60 ms.
+This really appears to do nothing; however it is redrawing the scene every 33 ms.
 
 If you now focus on the image pane the hero ship moves left and right when you use the arrow keys.
 
-You may spot that it is very slow.
+You may spot that seems a bit slow.
 
 You can tune that by changing this function; lets make it move by 4 instead of by 1.
 
