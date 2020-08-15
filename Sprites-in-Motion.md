@@ -94,6 +94,77 @@ It is easy now to test the aliens sweeping straight down the screen
 
 ```
 
+The position of the hero though is going to depend on a key press by the player.
+
+So we should define a variable for that.
+
+```Scheme 
+
+(define h-x 400.0)
+
+```
+h-x will be the hero placement.
+
+As we set through each frame of the game; we will need to read the keys the player pressed.
+
+Look at the results from (graphics-keys)
+
+```Scheme
+
+(graphics-keys)
+
+```
+
+Click on the image pane at the top so it has focus and press left arrow.
+
+See that graphics keys now shows
+
+(left . #t).
+
+A way to check for this and change the h-x variable is as follows 
+
+```Scheme 
+
+(when 
+ (and (< (cdr (assq 'recent keys)) 50) (cdr (assq 'left keys)))   
+ (set! h-x (- h-x 1.0)))
+
+```
+In english
+"when the left key was pressed in the last 50 ms move the hero to the left."
+
+It makes sense to write a function to check for the keys we can add more checks later.
+
+
+```Scheme 
+
+(define check-keys
+  (lambda (keys)
+    (when (and (< (cdr (assq 'recent keys)) 50)
+               (cdr (assq 'left keys)))
+      (set! h-x (- h-x 1.0)))
+    (when (and (< (cdr (assq 'recent keys)) 50)
+               (cdr (assq 'right keys)))
+      (set! h-x (+ h-x 1.0)))))
+
+
+(define game-step 
+   (check-keys (graphics-keys))
+   (draw-scene h-x 100.0 20.0)) 
+
+```
+
+We have a definition for game-step that moves the hero when the arrow keys are pressed.
+
+
+
+
+
+
+
+
+
+
 
 
 
