@@ -399,7 +399,7 @@ Time to recap again; our code now looks like this.
 (define enemy-wave-one
  (lambda ()
 
-  (for y from 0.0 to -1500.0 step -350.0 
+  (for y from 0.0 to -1850.0 step -350.0 
 
   (set! enemies 
 	(append enemies 
@@ -466,10 +466,10 @@ Time to recap again; our code now looks like this.
   (lambda (keys)
     (when (and (< (cdr (assq 'recent keys)) 50)
                (cdr (assq 'left keys)))
-      (set! h-x (- h-x 1.0)))
+      (set! h-x (- h-x 4.0)))
     (when (and (< (cdr (assq 'recent keys)) 50)
                (cdr (assq 'right keys)))
-      (set! h-x (+ h-x 1.0)))))
+      (set! h-x (+ h-x 4.0)))))
 
 (load-all-sprites)
 (enemy-wave-one)
