@@ -224,6 +224,47 @@ You can tune that by changing this function; lets make it move by 4 instead of b
       (set! h-x (+ h-x 4.0)))))
 ```
 
+It seems like it would be cheating to let the player move off the screen; away from any future bombs.
+
+Lets restrict the players movement now.
+
+Move the player as far as reasonable to the left; and then look at the h-x variable.
+
+```Scheme 
+h-x
+```
+It looks like it should go no lower than 1.0
+
+The other side is less obvious; move as far as reasonable to the right; and look at h-x again.
+
+I make that 713.0 on the right.
+
+```Scheme 
+(define check-hx 
+ (lambda () 
+  (when (< h-x 1.0) (set! h-x 1.0))
+  (when (> h-x 713.0) (set! h-x 713.0))))
+```
+In the game-step after checking the keys we can check h-x.
+
+Before we draw the scene.
+
+```Scheme
+(define game-step 
+  (lambda ()
+   (check-keys (graphics-keys))
+   (check-hx)
+   (draw-scene h-x 100.0 20.0))) 
+```
+The movement is now checked.
+
+
+
+
+
+
+
+
 
 
 
