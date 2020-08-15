@@ -45,11 +45,13 @@ Arranging things into functions helps.
  (lambda (x y)
    (for x-pos from x1 to 700.0 step 88.0
 	(draw-scaled-rotated-sprite
-		20 x-pos y 0.0 0.65) ))
+		20 x-pos y 0.0 0.65))))
 
 (define draw-hero 
   (lambda (x) 
     (draw-sprite 1 x 460.0)))
+
+
 
 ```
 
