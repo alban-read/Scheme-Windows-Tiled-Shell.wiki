@@ -284,30 +284,7 @@ xn yn are offsets to move the sprite
 
 s is the sprite bank to plot
 
-x and y can be fetched from e like this
-
-```Scheme
-(caar e) 
-```
-xn and yn (the increments) can be found with
-
-```Scheme 
-(cadar e)
-```
-Adding x and y to xn yn for e could be done like this
-
-```Scheme
-(map (lambda (x y) (+ x y)) (caar e) (cadar e))
-```
-
-Accessing the sprite number is 
-
-```Scheme
-(caddr e)
-```
-
-So we can see how can access each element of an enemy by picking them from its list.
-
+ 
 A list of enemies is needed; we can start with two
 
 ```Scheme
@@ -327,7 +304,8 @@ We added one enemy to test.
 
 We want to display the list of enemies.
 
-To do that we draw by mapping draw to the list.
+To do that we use map to run the draw-scaled-rotated-sprite function to 
+each enemy in the list.
 
 ```Scheme 
 (define draw-invaders
@@ -353,6 +331,46 @@ To do that we draw by mapping draw to the list.
 ```
 Changes to draw-scene and game-step are needed as draw-scene no longer needs three arguments.
 
+This should now draw two enemies and the hero.
+
+```Scheme
+(game-step)(show 0)
+```
+We actually want to move the enemies.
+
+A function can move an enemy by updating the x and y position
+
+```Scheme
+
+(define move-enemy 
+ (lambda (e)
+	(let* 	([xy (car e)]
+	         [xn (cadr e)]
+		 [newxy (map (lambda (x y) (+ x y)) xy xn)]
+                 [s (caddr e)])
+	(list newxy xn s))))
+```
+xn and s are not changed
+
+newxy is updated from xy + xn.
+
+If we can move one enemy we can move them all.
+
+```Scheme
+(define move-enemies 
+	(lambda () 
+	  (set! enemies  
+		(map (lambda (e) 
+		  (move-enemy e)) enemies))))
+
+(define game-step 
+  (lambda ()
+   (check-keys (graphics-keys))
+   (check-hx)
+   (move-enemies)
+   (draw-scene h-x)))
+
+``` 
 
 
 
