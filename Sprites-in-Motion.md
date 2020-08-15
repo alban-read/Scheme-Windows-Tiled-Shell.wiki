@@ -78,12 +78,24 @@ We can see that drawing the scene will require the hero and invaders positions a
    (draw-hero hx)))
 
 ```
-Now it is easy to try the scene out.
+Now it is easy to try the scene out with different positions.
 
 ```Scheme
 (draw-scene 140.0 168.0 20.0)
 (show 0)
 ```
+
+It is easy now to test the aliens sweeping straight down the screen
+
+```Scheme
+
+(for y from 20.0 to 400.0 step 0.5 
+ (draw-scene 400 100 y ) (show 0))
+
+```
+
+
+
 
 
 
