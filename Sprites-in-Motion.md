@@ -258,6 +258,10 @@ Before we draw the scene.
 ```
 The movement is now checked.
 
+
+
+## Enemy Ships
+
 Be nice to animate the enemy ships a little.
 
 These deserve to be animated individually rather than as a row.
@@ -269,7 +273,108 @@ First lets define an enemy by creating a new-enemy.
 ```Scheme
 (define new-enemy 
   (lambda (x y xn yn s f)
-   (list (list (list x y) (list xn yn)) s f)) 
+   (list (list (list x y) (list xn yn)) s f)))
+
+```
+Where 
+ 
+x y are initial position 
+ 
+xn yn are offsets to move the sprite
+
+s is the sprite bank to plot
+
+f is a function to run to update the sprites position.
+
+Can be tested by creating a new enemy
+
+```Scheme
+(define new-enemy 
+  (lambda (x y xn yn s)
+   (list (list (list x y) (list xn yn)) s)))
+```
+This displays as
+
+```Scheme
+(((10.0 20.0) (1.0 0.0)) 20)
+```
+As test we can create one enemy
+
+
+```Scheme
+
+(define e (new-enemy 10.0 20.0 1.0 0.0 20))   
+```
+
+The enemy e is a list.
+
+x and y can be fetched from e like this
+
+```Scheme
+(caar e) 
+```
+xn and yn are 
+
+```Scheme 
+(cadar e)
+```
+Adding x and y to xn yn for e could be done like this
+
+```Scheme
+(map (lambda (x y) (+ x y)) (caar e) (cadar e))
+```
+
+Accessing the sprite number is 
+
+```Scheme
+(cadr e) 
+```
+
+So we can see how can access each element of an enemy by picking them from its list.
+
+A list of enemies is needed
+
+```Scheme
+(define enemies '())
+
+(set! enemies 
+	(append enemies 
+		(new-enemy 10.0 20.0 1.0 0.0 20)))
+
+```
+
+We added one enemy to test.
+
+We want to display the list of enemies.
+
+```Scheme 
+(define draw-invaders
+  (lambda () 
+    (map (lambda (e)
+           (draw-scaled-rotated-sprite
+              (cadr e) (caar e)(cadar e) 0.0 0.65)))))
+
+(define draw-scene 
+ (lambda ( hx )
+   (clear-scene)
+   (draw-invaders)
+   (draw-hero hx)))
+
+(define game-step 
+  (lambda ()
+   (check-keys (graphics-keys))
+   (check-hx)
+   (draw-scene h-x))) 
+
+```
+
+
+
+
+
+
+
+
 
 
 
