@@ -1,5 +1,9 @@
 ### Sprites in Motion
 
+This is a tutorial for using the sprite functions; as an example we will write a game.
+
+Press shift-return on each example to follow along.
+
 Lets start with a static scene; the hero at the bottom of the screen.
 
 The invaders are in a line at the top.
