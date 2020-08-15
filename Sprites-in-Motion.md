@@ -198,6 +198,32 @@ To recap a bit our program now looks like this
 
 We have a definition for game-step that moves the hero when the arrow keys are pressed.
 
+To test this we place game step into a timer so it gets repeated every 60 ms.
+
+```Scheme
+(set-every-function 1000 60 1 
+		(lambda ()
+		  (game-step)(gc)))
+```
+This really appears to do nothing; however it is redrawing the scene every 60 ms.
+
+If you now focus on the image pane the hero ship moves left and right when you use the arrow keys.
+
+You may spot that it is very slow.
+
+You can tune that by changing this function; lets make it move by 4 instead of by 1.
+
+```Scheme
+(define check-keys
+  (lambda (keys)
+    (when (and (< (cdr (assq 'recent keys)) 50)
+               (cdr (assq 'left keys)))
+      (set! h-x (- h-x 4.0)))
+    (when (and (< (cdr (assq 'recent keys)) 50)
+               (cdr (assq 'right keys)))
+      (set! h-x (+ h-x 4.0)))))
+```
+
 
 
 
