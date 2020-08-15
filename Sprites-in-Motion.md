@@ -399,7 +399,7 @@ Time to recap again; our code now looks like this.
 (define enemy-wave-one
  (lambda ()
 
-  (for y from -80.0 to -1200.0 step -300.0 
+  (for y from 0.0 to -1500.0 step -350.0 
 
   (set! enemies 
 	(append enemies 
@@ -416,7 +416,7 @@ Time to recap again; our code now looks like this.
 		(new-enemy 400.0 y 0.0 1.0 20)))
    (set! enemies 
 	(append enemies 
-		(new-enemy 400.0 y 0.0 1.2 20))) 
+		(new-enemy 500.0 y 0.0 1.2 20))) 
    (set! enemies 
 	(append enemies 
 		(new-enemy 600.0 y 0.0 1.0 20)))
