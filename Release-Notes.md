@@ -3,6 +3,7 @@
 
 August 2020 minimal Direct2D "Leading Edge" edition.
 
+- Added commands to draw into a sprite.
 - Added draw-batch and batch versions of the drawing commands.
 - Improved handling of escape key; putting safety above FPS.
 - Added sound support.
