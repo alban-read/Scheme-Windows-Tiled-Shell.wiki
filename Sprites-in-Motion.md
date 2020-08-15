@@ -64,6 +64,7 @@ The same scene is now drawn using the more meaningful functions.
 (clear-scene)
 (draw-invaders 120.0 20.0)
 (draw-hero  400.0)
+(show 0)
 
 ```
 
