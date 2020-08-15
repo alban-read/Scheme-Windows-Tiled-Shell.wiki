@@ -403,23 +403,23 @@ Time to recap again; our code now looks like this.
 
   (set! enemies 
 	(append enemies 
-		(new-enemy 10.0 y 0.0 1.0 20)))
+		(new-enemy 10.0 y 0.0 0.8 20)))
    (set! enemies 
 	(append enemies 
-		(new-enemy 110.0 y 0.0 1.2 20))) 
+		(new-enemy 110.0 y 0.0 1.0 20))) 
    (set! enemies 
 	(append enemies 
-		(new-enemy 210.0 y 0.0 1.0 20)))
+		(new-enemy 210.0 y 0.0 0.8 20)))
 
   (set! enemies 
 	(append enemies 
-		(new-enemy 400.0 y 0.0 1.0 20)))
+		(new-enemy 400.0 y 0.0 0.8 20)))
    (set! enemies 
 	(append enemies 
-		(new-enemy 500.0 y 0.0 1.2 20))) 
+		(new-enemy 500.0 y 0.0 1.0 20))) 
    (set! enemies 
 	(append enemies 
-		(new-enemy 600.0 y 0.0 1.0 20)))
+		(new-enemy 600.0 y 0.0 0.8 20)))
  )))
    
 
