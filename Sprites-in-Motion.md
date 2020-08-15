@@ -90,7 +90,7 @@ It is easy now to test the aliens sweeping straight down the screen
 ```Scheme
 
 (for y from 20.0 to 400.0 step 0.5 
- (draw-scene 400 100 y ) (show 0))
+ (draw-scene 400.0 100.0 y ) (show 0))
 
 ```
 
