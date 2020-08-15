@@ -376,7 +376,6 @@ Time to recap again; our code now looks like this.
 ```Scheme
 ;; example 2 - enemy list
 
-
 (define h-x 400.0)
 
 (define load-all-sprites 
@@ -400,25 +399,27 @@ Time to recap again; our code now looks like this.
 (define enemy-wave-one
  (lambda ()
 
-  (set! enemies 
-	(append enemies 
-		(new-enemy 10.0 20.0 0.0 1.0 20)))
-   (set! enemies 
-	(append enemies 
-		(new-enemy 110.0 20.0 0.0 1.2 20))) 
-   (set! enemies 
-	(append enemies 
-		(new-enemy 210.0 20.0 0.0 1.0 20)))
+  (for y from -80.0 to -800.0 step -100.0 
 
   (set! enemies 
 	(append enemies 
-		(new-enemy 350.0 20.0 0.0 1.0 20)))
+		(new-enemy 10.0 y 0.0 1.0 20)))
    (set! enemies 
 	(append enemies 
-		(new-enemy 450.0 20.0 0.0 1.2 20))) 
+		(new-enemy 110.0 y 0.0 1.2 20))) 
    (set! enemies 
 	(append enemies 
-		(new-enemy 550.0 20.0 0.0 1.0 20)))
+		(new-enemy 210.0 y 0.0 1.0 20)))
+
+  (set! enemies 
+	(append enemies 
+		(new-enemy 350.0 y 0.0 1.0 20)))
+   (set! enemies 
+	(append enemies 
+		(new-enemy 450.0 y 0.0 1.2 20))) 
+   (set! enemies 
+	(append enemies 
+		(new-enemy 550.0 y 0.0 1.0 20)))
  ))
    
 
