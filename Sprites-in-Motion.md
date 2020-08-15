@@ -39,7 +39,7 @@ Arranging things into functions helps.
 (define clear-scene 
   (lambda ()
     (clear-image 0.0 0.0 0.0 1.0)
-    (draw-sprite 0 0.0 10.0))
+    (draw-sprite 0 0.0 10.0)))
 
 (define draw-invaders 
  (lambda (x y)
