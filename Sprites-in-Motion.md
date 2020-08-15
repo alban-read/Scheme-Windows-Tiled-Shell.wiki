@@ -67,6 +67,24 @@ The same scene is now drawn using the more meaningful functions.
 (show 0)
 
 ```
+We can see that drawing the scene will require the hero and invaders positions at least.
+
+```Scheme 
+
+(define draw-scene 
+ (lambda (hx ix iy )
+   (clear-scene)
+   (draw-invaders ix iy)
+   (draw-hero hx)))
+
+```
+Now it is easy to try the scene out.
+
+```Scheme
+(draw-scene 140.0 168.0 20.0)
+(show 0)
+```
+
 
 
 
