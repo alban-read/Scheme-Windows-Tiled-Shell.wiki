@@ -272,8 +272,8 @@ First lets define an enemy by creating a new-enemy.
 
 ```Scheme
 (define new-enemy 
-  (lambda (x y xn yn s f)
-   (list (list (list x y) (list xn yn)) s f)))
+  (lambda (x y xn yn s)
+   (list (list (list x y) (list xn yn) s))))
 
 ```
 Where 
@@ -284,36 +284,12 @@ xn yn are offsets to move the sprite
 
 s is the sprite bank to plot
 
-f is a function to run to update the sprites position.
-
-Can be tested by creating a new enemy
-
-```Scheme
-(define new-enemy 
-  (lambda (x y xn yn s)
-   (list (list (list x y) (list xn yn)) s)))
-```
-This displays as
-
-```Scheme
-(((10.0 20.0) (1.0 0.0)) 20)
-```
-As test we can create one enemy
-
-
-```Scheme
-
-(define e (new-enemy 10.0 20.0 1.0 0.0 20))   
-```
-
-The enemy e is a list.
-
 x and y can be fetched from e like this
 
 ```Scheme
 (caar e) 
 ```
-xn and yn are 
+xn and yn (the increments) can be found with
 
 ```Scheme 
 (cadar e)
@@ -327,12 +303,12 @@ Adding x and y to xn yn for e could be done like this
 Accessing the sprite number is 
 
 ```Scheme
-(cadr e) 
+(caddr e)
 ```
 
 So we can see how can access each element of an enemy by picking them from its list.
 
-A list of enemies is needed
+A list of enemies is needed; we can start with two
 
 ```Scheme
 (define enemies '())
@@ -341,18 +317,26 @@ A list of enemies is needed
 	(append enemies 
 		(new-enemy 10.0 20.0 1.0 0.0 20)))
 
+(set! enemies 
+	(append enemies 
+		(new-enemy 120.0 20.0 1.0 0.0 20)))
+
 ```
 
 We added one enemy to test.
 
 We want to display the list of enemies.
 
+To do that we draw by mapping draw to the list.
+
 ```Scheme 
 (define draw-invaders
-  (lambda () 
+  (lambda ()
     (map (lambda (e)
-           (draw-scaled-rotated-sprite
-              (cadr e) (caar e)(cadar e) 0.0 0.65)))))
+           (apply
+             draw-scaled-rotated-sprite
+             (list (caddr e) (caar e) (cadar e) 0.0 0.65)))
+         enemies)))
 
 (define draw-scene 
  (lambda ( hx )
@@ -364,9 +348,11 @@ We want to display the list of enemies.
   (lambda ()
    (check-keys (graphics-keys))
    (check-hx)
-   (draw-scene h-x))) 
+   (draw-scene h-x)))
 
 ```
+Changes to draw-scene and game-step are needed as draw-scene no longer needs three arguments.
+
 
 
 
