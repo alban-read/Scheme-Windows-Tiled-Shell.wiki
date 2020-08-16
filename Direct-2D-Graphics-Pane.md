@@ -511,5 +511,25 @@ This small change saves a couple of percent of CPU and GPU time on my system; an
 
 Note that the batch versions of the drawing commands only work inside draw-batch and the regular commands; such as draw-rect do  not work inside draw-batch. Commands to set colours and pen-width happen to work in either setting.
 
+You can also use render mode 2 - which also batches commands together.
+
+### Show
+
+The show command has been used; to display graphics.
+
+The show command has three modes
+
+0 - swaps the active buffer to the display buffer and asks the pane to update.
+
+1 - copies the active buffer - swaps the buffer - asks the pane to update.
+
+2 - swaps the active buffer to the display buffer - draws the display list - asks the pane to update.
+
+Mode 2; works with add command variants.
+
+Rather than using draw-sprite you use add-draw-sprite; all the drawing happens when show is called.
+
+This is especially useful when using the timer function.
+
 
 
