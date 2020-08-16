@@ -492,6 +492,31 @@ And can be run with the timer function.
 		  (game-step)(gc)))
 ```
 
+### A note on Render mode 2.
+
+The 0 at the end of the every function is the render mode 0-2.
+
+Mode 2 is interesting.
+
+In this mode; you use the add variants of the graphics commands.
+
+e.g add-draw-rect rather than draw-rect these take the same parameters.
+
+The command is added to a commands list; and all the commands are run; in the order they were added; after the scheme script returns.
+
+This provides two benefits.
+
+The commands are all batched to the graphics command making the drawing much more efficient.
+
+Since the graphics commands in mode 2 all run *after the scheme script has finished*; a new scheme script can start while the commands to update the display are running.
+
+This allows some multi-processing.
+
+
+
+
+
+
 
 
 
