@@ -17,6 +17,8 @@ When displaying the image view; a screen surface is also used; this is filled wi
 | (show 0) | used for animation; where every scene is completely redrawn. |
 | -------- | ------------------------------------------------------------ |
 | (show 1) | copies the current active surface so that a picture builds incrementally. |
+| -------- | ------------------------------------------------------------ |
+| (show 2) | used for animation; uses a command list                      |
 
 ### Moving circles 
 
