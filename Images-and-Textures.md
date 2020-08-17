@@ -98,25 +98,25 @@ You do this by choosing which part of the sheet to draw; and where to draw it.
 
 For this you need to provide the destination and the source rectangles.
 
-
-
-
 ```Scheme
-(load-sprites "images/explosion.png" 12)
+
 (clear-image 0.0 0.0 0.0 1.0)
 (load-sprites "images/explosion.png" 12)
+(show 1)
+
 
 (define render-explosion
  (lambda (x y f)
 	(render-sprite 
  	  12
  	  x y 100.0 100.0 
-          (* 100.0 (mod f 10))
-	  (* 10.0 (- f (mod f 10)))
-	  100.0 100.0 100.0 1.0))
+          (+ 0.0 (* 100.0 (mod f 10)))
+	  (+ 0.0 (* (- f (mod f 10)) 10.0)) 
+	  100.0 100.0 1.0)))
 
-(render-explosion 100.0 100.0 1)
-(show 1)
+(for f from 0 to 80
+	(render-explosion 100.0 100.0 f)
+	(show 1))
 
 
 ```
