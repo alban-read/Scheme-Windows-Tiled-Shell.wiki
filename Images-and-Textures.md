@@ -51,6 +51,8 @@ The lambda runs inside a single direct 2D draw operation; and the commands are r
 
 A sprite can be drawn by displaying it on the screen with draw-sprite.
 
+Display the sprite we drew the ellipse onto
+
 ```Scheme
 (clear-image 0.0 0.0 0.0 1.0)
 (draw-sprite 50 200.0 200.0)
@@ -76,11 +78,12 @@ Sprites may be drawn entirely (or partially drawn from a part of a "sprite sheet
 
 ```Scheme
  (draw-sprite 10 100.0 100.0)
+ (show 1)
 ```
 
 Will draw the full sprite in bank 10 on the screen at position 100.0,100.0
 
-Direct2D can rotate and scale a sprite for us.
+Direct2D can also rotate and scale a sprite for us.
 
 ```Scheme
 (draw-scaled-rotated-sprite 10 200.0 200.0 45.0 1.5)  
@@ -95,16 +98,27 @@ You do this by choosing which part of the sheet to draw; and where to draw it.
 
 For this you need to provide the destination and the source rectangles.
 
+
+
+
 ```Scheme
-(render-sprite 
- 	;; use sprite sheet in bank 12
- 	12
- 	;; draw at destination 100.0,100.0 size 32.0, 32.0
- 	100.0 100.0 32.0 32.0 
-        ;; from source in sprite sheet
-        130.0 130.0 128.0 128.0
- 	;;
- 	1.0)
+(load-sprites "images/explosion.png" 12)
+(clear-image 0.0 0.0 0.0 1.0)
+(load-sprites "images/explosion.png" 12)
+
+(define render-explosion
+ (lambda (x y f)
+	(render-sprite 
+ 	  12
+ 	  x y 100.0 100.0 
+          (* 100.0 (mod f 10))
+	  (* 10.0 (- f (mod f 10)))
+	  100.0 100.0 100.0 1.0))
+
+(render-explosion 100.0 100.0 1)
+(show 1)
+
+
 ```
 
 A sprite sheet is a larger image; that contains many smaller images; typically but not required to be; in an consistent orderly arrangement.
