@@ -101,6 +101,7 @@ For this you need to provide the destination and the source rectangles.
 ```Scheme
 
 (clear-image 0.0 0.0 0.0 1.0)
+
 (load-sprites "images/explosion.png" 12)
 (show 1)
 
@@ -123,9 +124,13 @@ For this you need to provide the destination and the source rectangles.
 
 A sprite sheet is a larger image; that contains many smaller images; typically but not required to be; in an consistent orderly arrangement.
 
-Imagine that you have an explosion to animate; and each frame is a 128 by 128 image. 
+Imagine that you have an explosion to animate; and each frame is a 100 by 100 image. 
 
-You can place them in single explosions.png file; on a 130 by 130 grid of rows and columns.
+You can place them in single explosions.png file; on grid of rows and columns.
+
+Give a frame number; you calculate the source in the sprite sheet.
+
+Typically you would not draw all frames as fast as possible as done here; the frame for each active explosion needs to be incremented in your step function it would take 80 steps to display this one.
 
 If the destination size is different to the source size; the image is scaled up or down.
 
