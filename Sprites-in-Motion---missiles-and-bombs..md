@@ -162,11 +162,11 @@ The filter function can be used to create a new list with the off-screen element
 
     (when (and (< (cdr (assq 'recent keys)) 50)
                (cdr (assq 'left keys)))
-						(set! h-xn (- h-xn 2.0)))
+		(set! h-xn (- h-xn 2.0)))
 
     (when (and (< (cdr (assq 'recent keys)) 50)
                (cdr (assq 'right keys)))
-						(set! h-xn (+ h-xn 2.0)))))
+		(set! h-xn (+ h-xn 2.0)))))
 
 (load-all-sprites)
 (enemy-wave-one)
