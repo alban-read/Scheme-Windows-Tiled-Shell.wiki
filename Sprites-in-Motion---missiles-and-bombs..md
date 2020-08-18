@@ -192,13 +192,18 @@ The filter function can be used to create a new list with the off-screen element
 
 In this version we have the missiles launched when the player presses space.
 
+It turns out that firing missiles is a lot about the keyboard handling; which is improved now in the app.
+
 Only four (twin laser blasts) are allowed to be in flight at once.
 
 The blasts have to move away from the player; fast enough that they do not collide with each other.
 
-Also the player movement has to be tuned; pressing left and right now accelerates in that direction; with a built in dampening.
+Also the player movement has to be tuned; pressing left and right now accelerates in that direction; with a built in dampening effect.
 
-This means the player does not have to keep pressing the arrow keys every 16 milliseconds.
+This means the player does not have to try to keep pressing the arrow keys every 16 milliseconds.
+
+Controlling the rates of acceleration; the maximum speed; the speed of deceleration; all contribute to the feel of the movement in the game. Even when the movement is only move left; or move right.
+
 
 
 
