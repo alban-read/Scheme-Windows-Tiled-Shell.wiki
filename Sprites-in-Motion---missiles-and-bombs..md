@@ -156,9 +156,9 @@ The filter function can be used to create a new list with the off-screen element
  (lambda (keys)
 
     (when (and (< (cdr (assq 'recent keys)) 50)
-		  (cdr (assq 'space keys)) 
-		  (<  (length missiles) 8))
-              (fire-missiles))
+			   (cdr (assq 'space keys)) 
+			   (<  (length missiles) 8))
+                  (fire-missiles))
 
     (when (and (< (cdr (assq 'recent keys)) 50)
                (cdr (assq 'left keys)))
@@ -186,6 +186,7 @@ The filter function can be used to create a new list with the off-screen element
 (set-every-function 1000 16 2 
 		(lambda ()
 		  (game-step)(gc)))
+  
   
 ```
 
