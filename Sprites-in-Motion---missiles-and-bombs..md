@@ -141,7 +141,8 @@ The filter function can be used to create a new list with the off-screen element
   (when (< h-x 1.0) (set! h-x 1.0))
   (when (> h-x 713.0) (set! h-x 713.0))
   (when (> h-xn 0.0) (set! h-xn (- h-xn 0.2)))
-  (when (< h-xn 0.0) (set! h-xn (+ h-xn 0.2)))))
+  (when (< h-xn 0.0) (set! h-xn (+ h-xn 0.2))
+  (when (< (abs h-xn) 0.4) (set! h-xn 0.0)))))
  
 (define draw-scene 
  (lambda ( hx )
@@ -154,10 +155,9 @@ The filter function can be used to create a new list with the off-screen element
   
  (lambda (keys)
 
-    (when (and 
-			(< (cdr (assq 'recent keys)) 50)
-			(cdr (assq 'space keys)) 
-			(<  (length missiles) 8))
+    (when (and (< (cdr (assq 'recent keys)) 50)
+		  (cdr (assq 'space keys)) 
+		  (<  (length missiles) 8))
               (fire-missiles))
 
     (when (and (< (cdr (assq 'recent keys)) 50)
