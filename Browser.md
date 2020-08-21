@@ -4,6 +4,8 @@
 
 This pane is used for documentation and help files.
 
+Do not ever use the documentation view as a browser.
+
 This pane can contain code snippets like this
 
 ```Scheme
@@ -33,9 +35,12 @@ The script startup.js is loaded into every document that loads.
 
 This script provides the shift return execution function; which sends an ::eval:: message to Scheme; allowing examples from the documentation to be run interactively.
 
-The key point is that this application *trusts the embedded web-view to send it messages that can ask it to evaluate anything*
+The key point is that this application 
 
-Do not use the documentation view as a browser.
+*trusts the embedded web-view to send it messages that can ask it to evaluate anything*
+
+Do not ever use the documentation view as a browser.
 
 You do need to be on the Edge Beta channel for this app; for the time being; I assume that when the webview is mature; this will not be necessary; note that the edge beta channel is the safer of the early release channels.
+
 
