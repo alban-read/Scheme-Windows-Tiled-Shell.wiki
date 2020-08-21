@@ -18,8 +18,6 @@ This pane can contain code snippets like this
 
 ```
 
-
-
 You can select and execute these using shift-return.
 
 This pane can be useful for many things; such as displaying a help file; interacting with the programming scheme online book; or displaying some reports.  
@@ -30,11 +28,14 @@ The modern WebView2 is used; which is wonderful; except you currently need the v
 
 **Just for information:**
 
+There is a communications channel between the web view and this application.
 The script startup.js is loaded into every document that loads.
 
 This script provides the shift return execution function; which sends an ::eval:: message to Scheme; allowing examples from the documentation to be run interactively.
 
-It would be possible to also open a message channel from scheme to edge; that is not yet implemented here; since I am not all that interested in writing applications in JavaScript.
+The key point is that this application *trusts the embedded web-view to send it messages that can ask it to evaluate anything*
+
+Do not use the documentation view as a browser.
 
 You do need to be on the Edge Beta channel for this app; for the time being; I assume that when the webview is mature; this will not be necessary; note that the edge beta channel is the safer of the early release channels.
 
