@@ -4,7 +4,7 @@ Scheme is based on some profoundly simple truths; and it is completely true to i
 
 Loops are implemented using recursion; and tail recursion becomes a jump instruction; optimising the overhead away.
 
-Chez Scheme by itself is a language and runtime; with a lot of terminal like i/o features.
+Chez Scheme by itself is a language and runtime; an interpreter and a compiler; with a lot of terminal like i/o features.
  
 I prefer a workspace like tiled user interface to a terminal; I am a minimalist I do not want a giant IDE that takes minutes to start up; I like immediate interactivity.  
 
