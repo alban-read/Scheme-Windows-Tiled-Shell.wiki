@@ -4,7 +4,17 @@ Scheme is based on some profoundly simple truths; and it is completely true to i
 
 Loops are implemented using recursion; and tail recursion becomes a jump instruction; optimising the overhead away.
 
-In practical terms though; is Scheme suitable for say; writing a game of moon-bugs.
+Chez Scheme by itself is a language and runtime; with a lot of terminal like i/o features.
+ 
+I prefer a workspace like tiled user interface to a terminal; I am a minimalist I do not want a giant IDE that takes minutes to start up; I like immediate interactivity.  
+
+So this project implements a minimal tiled workspace that provides text; html and image panes; that Scheme can use for its human interface.
+
+### Graphics
+
+The image pane can be used for many purposes; a great way to test it; is to write some small games and animations; which are also of course fun to write.
+
+In practical terms then; is Scheme suitable for say; writing a game of moon-bugs.
 
 First you need to consider that you will be using operating system functions; the foreign function interface in Chez Scheme is good and efficient at doing that; to get at the 2D acceleration in Windows; you need to access some functions in libraries that are written in C and that may even be those strange COM objects.
 
