@@ -1,5 +1,9 @@
 ### WebView
 
+Using the WebView for Documentation is the goal in this application; it is nice that examples can be executed; it makes the documentation a little more interactive.
+
+### Implementation notes.
+
 Previous versions of this App used the embedded Internet Explorer web view.
 
 This versions uses the Chromium based Edge WebView2.
@@ -84,6 +88,7 @@ With sufficient effort the tiled workspace idea can be re-implemented entirely i
 
 I would just add that in experiments I have found early version of this communications channel to be slower than just running a small web service; which is of course possible; but it also becomes very ordinary; at that point you may as well just embed scheme into a small headless web server; which is quite straightforward to do and beyond the scope of this application.
 
+This has not been extensively tested in this app; and may need tuning for reliability and performance.
 
 
 
