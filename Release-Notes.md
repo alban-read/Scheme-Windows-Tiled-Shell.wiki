@@ -3,6 +3,9 @@
 
 August 2020 minimal Direct2D "Leading Edge" edition.
 
+- Improved keyboard handling and control over keyboard handling.
+- Added display list; and render mode 2; that uses the display list.
+- Added new standard arrangements for the tile layouts.
 - Added commands to draw into a sprite.
 - Added draw-batch and batch versions of the drawing commands.
 - Improved handling of escape key; putting safety above FPS.
