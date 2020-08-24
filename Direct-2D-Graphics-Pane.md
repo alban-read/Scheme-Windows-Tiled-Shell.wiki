@@ -8,6 +8,8 @@ There are a couple of examples in the scripts folder; you can run them to do som
 
 Also you can try out the examples in the documentation.
 
+There is a documentation and image view you can choose to zoom the documentation and image views.
+
 #### <a name="graphics-functions">Graphics functions</a>
 
 These functions work on an 'offscreen' image in memory; the image pane is just a way to display them.
@@ -95,10 +97,10 @@ The image is drawn slowly using a timer for animation.
 
 ```
 
-  You can stop the display with
+  You can stop the display with the stop-every command or by pressing escape.
 
 ```Scheme
-;; stop the fern with
+;; stop the fern display
 (stop-every)
 ```
 
