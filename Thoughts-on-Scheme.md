@@ -53,17 +53,11 @@ Values are not immutable; values that have been defined may be changed using set
 
 Yet it is quite normal not to do that; and to create new instances of a list rather than mutating it.
 
-Normally errors are caught quite well; and trapped by the language safely.
+Normally errors are caught quite well; generating exceptions that are trapped by the language quite safely.
 
 However in the environment of a game; without all the safety handlers and debugger present; an error can be very fatal to the application; so it is not as safe as it normally would be. 
 
-This is because we do not want to set up all the error handling mechanisms 60 times a second; we just call a bare function in a timer thread as fast as we can.
-
-This is very apparent; in that single stepping the game loop; is almost always safe; you will see the error messages and can fix them.
-
-If you run the same error prone function in the timer; the application will typically crash; mainly because it tries to report an error to no-where.
-
-There may be room to improve this behaviour.
+While developing a game the (safely f) procedure can be called to call the step function more safely; to trap mistakes without crashing the application.
 
 
 
