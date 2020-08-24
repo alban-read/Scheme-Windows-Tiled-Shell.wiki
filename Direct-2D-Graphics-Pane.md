@@ -14,8 +14,6 @@ Also you can try out the examples in the documentation.
 
 These functions work on an 'offscreen' image in memory; the image pane is just a way to display them.
 
-You can also create drawings and save them to a file; without showing them in the image pane.
-
 Windows includes a hardware accelerated graphics library (Direct2D) that provides drawing functions.
 
 You will enjoy these functions more if you have a fast graphics card in your system.
