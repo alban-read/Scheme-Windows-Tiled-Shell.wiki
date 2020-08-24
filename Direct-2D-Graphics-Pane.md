@@ -16,7 +16,7 @@ You can also create drawings and save them to a file; without showing them in th
 
 Windows includes a hardware accelerated graphics library (Direct2D) that provides drawing functions.
 
-You will enjoy this more if you have a decent graphics card.
+You will enjoy these functions more if you have a fast graphics card in your system.
 
 ####  Showing the image pane
 
@@ -90,7 +90,7 @@ The image is drawn slowly using a timer for animation.
 ;; draws the fern as a step function.
 (set-every-function 1000 33 1 
 		(lambda ()
-		  (fern)(gc)))
+		  (safely fern)))
 
 
 ```
@@ -446,7 +446,7 @@ Draws the tree at once.
 (image-size 800 600)  
 (set-every-function 1000 33 1 
 		(lambda ()
-		  (circle-step)(gc)))
+		  (safely circle-step)))
 
 ```
 
