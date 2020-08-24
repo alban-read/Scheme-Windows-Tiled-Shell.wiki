@@ -8,7 +8,7 @@ There are a couple of examples in the scripts folder; you can run them to do som
 
 Also you can try out the examples in the documentation.
 
-There is a documentation and image view you can choose to zoom the documentation and image views.
+
 
 #### <a name="graphics-functions">Graphics functions</a>
 
@@ -20,20 +20,18 @@ Windows includes a hardware accelerated graphics library (Direct2D) that provide
 
 You will enjoy these functions more if you have a fast graphics card in your system.
 
+When viewed from the application you can select a function from this documentation and shift-run it.
+
 ####  Showing the image pane
 
-- If you have set Docking to Documentation Layout;  you can select the image pane to the right.
-- If not using the documentation: Set Docking to Image Layout.
+- You can arrange the tiles to display the docs and image if you want to try the examples.
+- If not using the documentation: the evaluator and image view gives you a good working view.
 - You can drag and drop an example from the scripts folder to the Evaluator view; such as drawtree.ss which will draw a tree shape.
-- When viewed from the application you can select a function from this documentation and shift-run it.
-
- 
-
 ------
 
 
 
-## Graphics
+## Graphics Examples and Commands
 
 ##### A fractal fern
 
