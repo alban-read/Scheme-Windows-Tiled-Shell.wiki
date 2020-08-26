@@ -203,6 +203,43 @@ The shape commands can fill a shape; using a fill colour.
 (show 1)
 ```
 
+#### Gradients
+
+##### Radial
+
+```Scheme
+(image-size 800 600)
+
+(radial-gradient 
+ '( 
+    (0.0 1.1 0.1 0.1 1.0)
+    (0.5 1.1 0.1 0.1 1.0)
+    (1.0 1.0 1.0 0.0 1.0)))
+
+( fill-radial-ellipse
+   200.0 200.0 200.0 200.0 
+   10.0 10.0 250.0 250.0)
+
+(show 1)
+```
+##### Linear
+
+```Scheme
+(image-size 800 600)
+
+(linear-gradient 
+ '( 
+    (0.0 1.1 0.1 0.1 1.0)
+    (0.5 1.1 0.1 0.1 1.0)
+    (1.0 1.0 1.0 0.0 1.0)))
+
+(fill-linear-rect
+   20.0 20.0 200.0 200.0 
+   20.0 20.0 200.0 200.0)
+
+(show 1)
+
+```
  
 
 ## Examples
@@ -447,6 +484,9 @@ Draws the tree at once.
 		  (safely circle-step)))
 
 ```
+
+
+
 
 ### Batching commands 
 
