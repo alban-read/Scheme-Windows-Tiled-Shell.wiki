@@ -89,7 +89,8 @@ Now it is easy to try the scene out with different positions.
 (show 0)
 ```
 
-It is easy now to test the aliens sweeping straight down the screen
+
+Lets test the aliens sweeping straight down the screen
 
 ```Scheme
 
@@ -98,7 +99,7 @@ It is easy now to test the aliens sweeping straight down the screen
 
 ```
 
-The position of the hero though is going to depend on a key press by the player.
+The position of the hero is going to depend on a key press by the player.
 
 So we should define a variable for that.
 
@@ -224,9 +225,11 @@ You can tune that by changing this function; lets make it move by 4 instead of b
       (set! h-x (+ h-x 4.0)))))
 ```
 
+This is still not great; we can improve it later.
+
 It seems like it would be cheating to let the player move off the screen; away from any future bombs.
 
-Lets restrict the players movement now.
+Lets restrict the players movement.
 
 Move the player as far as reasonable to the left; and then look at the h-x variable.
 
@@ -262,7 +265,7 @@ The movement is now checked.
 
 ## Enemy Ships
 
-Be nice to animate the enemy ships a little.
+Lets animate the enemy ships a little.
 
 These deserve to be animated individually rather than as a row.
 
@@ -300,11 +303,10 @@ A list of enemies is needed; we can start with two
 
 ```
 
-We added one enemy to test.
 
-We want to display the list of enemies.
+Lets display the list of enemies.
 
-To do that we use map to run the draw-scaled-rotated-sprite function to 
+To do that we use map to map the draw-scaled-rotated-sprite function to 
 each enemy in the list.
 
 ```Scheme 
@@ -336,7 +338,7 @@ This should now draw two enemies and the hero.
 ```Scheme
 (game-step)(show 0)
 ```
-We actually want to move the enemies.
+Lets actually move the enemies.
 
 A function can move an enemy by updating the x and y position
 
@@ -354,7 +356,7 @@ xn and s are not changed
 
 newxy is updated from xy + xn.
 
-If we can move one enemy we can move them all.
+As we can move one enemy - we can move them all.
 
 ```Scheme
 (define move-enemies 
@@ -492,25 +494,25 @@ And can be run with the timer function.
 		  (game-step)(gc)))
 ```
 
-### A note on Render mode 2.
+### A side note on Render mode 2.
 
 The 0 at the end of the every function is the render mode 0-2.
 
 Mode 2 is interesting.
 
-In this mode; you use the add variants of the graphics commands.
+In mode 2; a display list is used; the list is updated using the "add" variants of the graphics commands.
 
-e.g add-draw-rect rather than draw-rect these take the same parameters.
+e.g use add-draw-rect instead of draw-rect - these functions take the same parameters.
 
-The command is added to a commands list; and all the commands are run; in the order they were added; after the scheme script returns.
+A command is added to a list; all the commands are run in the order they were added; just after the scheme script returns.
 
 This provides two benefits.
 
-The commands are all batched to the graphics command making the drawing much more efficient.
+The drawing commands are sent in batches to the graphics card - making the drawing much more efficient.
 
-Since the graphics commands in mode 2 all run *after the scheme script has finished*; a new scheme script can start while the commands to update the display are running.
+Since the graphics commands in mode 2 all run *after the scheme script has finished*; a new scheme script can run while the commands to update the display are being run by the application.
 
-This allows some multi-processing.
+This allows a little more multi-processing.
 
 
 
