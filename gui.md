@@ -66,11 +66,10 @@ These are the main point of the app; these are modern minimal windows editors; w
 
 - Brackets are matched in scheme code as you move the cursor.
 
-- Results are displayed in the results pane.
+- Results from functions are displayed in the results pane.
 
-- values that are printed are displayed in the transcript.
+- Values that are printed are displayed in the transcript.
 
-- The Transcript view displays some timing information
 
 
 ##### Commands in the editor pane
