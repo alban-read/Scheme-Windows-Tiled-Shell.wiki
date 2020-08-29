@@ -9,22 +9,23 @@ There are a couple of examples in the scripts folder; you can run them to do som
 Also you can try out the examples in the documentation.
 
 
-
 #### <a name="graphics-functions">Graphics functions</a>
 
-These functions work on an 'offscreen' image in memory; the image pane is just a way to display them.
+These functions work on image buffers in memory; the image pane displays them; when told to do so.
 
-Windows includes a hardware accelerated graphics library (Direct2D) that provides drawing functions.
+Windows includes a hardware accelerated graphics library that provides drawing functions.
 
 You will enjoy these functions more if you have a fast graphics card in your system.
 
-When viewed from the application you can select a function from this documentation and shift-run it.
+When viewed from the application you can select example source code from this documentation and shift-run it.
+
+Save your work; the text panes are for transient evaluation; when writing code save your work in an editor; I use notepad++.
 
 ####  Showing the image pane
 
 - You can arrange the tiles to display the docs and image if you want to try the examples.
-- If not using the documentation: the evaluator and image view gives you a good working view.
-- You can drag and drop an example from the scripts folder to the Evaluator view; such as drawtree.ss which will draw a tree shape.
+- When not using the documentation: the evaluator and image view gives you a good working view.
+- You can drag and drop examples from the scripts folder to the Evaluator view; such as drawtree.ss which will draw a tree shape.
 ------
 
 
