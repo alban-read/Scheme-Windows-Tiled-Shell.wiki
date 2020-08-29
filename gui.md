@@ -32,7 +32,7 @@ Scheme scripts are syntax highlighted and brackets are matched.
 
 #### Programming fonts
 
-If you install one of the following coding fonts; the editor will attempt to use them; in this order
+If you install one of the following coding fonts; the text panes will attempt to use them; in this order
 
 Hack, Deja Vu Sans Mono, Droid Sans Mono, ibm3270 otherwise Consolas.
 
