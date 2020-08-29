@@ -30,6 +30,13 @@ Scheme scripts are syntax highlighted and brackets are matched.
 - They are also cleared when you re-arrange the layout using the docking menu.
 - When working I typically test functions in the evaluator pane; while adding them to a file open in an editor. I use notepad++.
 
+#### Programming fonts
+
+If you install one of the following coding fonts; the editor will attempt to use them; in this order
+
+Hack, Deja Vu Sans Mono, Droid Sans Mono, ibm3270 otherwise Consolas.
+
+
 ### <a name="browser-pane">The browser pane</a>
 
 This pane exists for application documentation (such as this document.)
@@ -38,11 +45,7 @@ Selecting some text and pressing **shift-return** in the browser pane evaluates 
 
 This browser view is potentially fully programmable; but is used here for online documentation. 
 
-Programming fonts
 
-If you install one of the following coding fonts; the editor will attempt to use them; in this order
-
-Hack, Deja Vu Sans Mono, Droid Sans Mono, ibm3270 otherwise Consolas.
 
 ------
 
