@@ -8,6 +8,8 @@ The only downside is you need modern software and a dedicated graphics card.
 
 This documentation is best viewed in the application; as the examples can be run by the app.
 
+Save your work; the text panes are for transient evaluation; when writing code save your work in an editor; I use notepad++.
+
 ### Topics
 
 [Workspace](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/gui)
