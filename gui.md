@@ -38,6 +38,11 @@ Selecting some text and pressing **shift-return** in the browser pane evaluates 
 
 This browser view is potentially fully programmable; but is used here for online documentation. 
 
+Programming fonts
+
+If you install one of the following coding fonts; the editor will attempt to use them; in this order
+
+Hack, Deja Vu Sans Mono, Droid Sans Mono, ibm3270 otherwise Consolas.
 
 ------
 
