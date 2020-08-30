@@ -183,6 +183,8 @@ The filter function can be used to create a new list with the off-screen element
    (clean-enemies)
    (draw-scene h-x)))
 
+
+(image-size 800 600) 
 (set-every-function 1000 16 2 
 		(lambda ()
 		  (game-step)(gc)))
