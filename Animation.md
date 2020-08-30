@@ -106,6 +106,7 @@ When displaying the image view; a screen surface is also used; this is filled wi
 			(newcircles circlecount)))
 	(set! circles (map move-circles circles))))
  
+(image-size 800 600) 
 (circle-step) (show 0)
  
 ```
