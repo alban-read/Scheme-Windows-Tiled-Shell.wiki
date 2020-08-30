@@ -147,7 +147,7 @@ Set the paper colour to an r,g,b,a (red,green,blue,alpha) value; then create a b
 A line has a colour and a pen width
 
 ```scheme
-
+(image-size 800 600) 
 (clear-image 0.0 0.0 0.0 1.0)
 (line-colour 0.0 1.0 0.0 1.0)  
 (pen-width 1.2)	 
@@ -163,6 +163,7 @@ The shape commands can draw a shape; using a line colour and pen width.
 #### Rectangle drawing
 
 ```scheme
+(image-size 800 600) 
 (clear-image 0.0 0.0 0.0 1.0)
 (line-colour 0.8 0.4 0.8 1.0)   ;; purple
 (pen-width 3.5)	   		;; thick line	
@@ -173,6 +174,7 @@ The shape commands can draw a shape; using a line colour and pen width.
 #### Ellipse Drawing
 
 ```scheme
+(image-size 800 600) 
 (line-colour 0.8 0.4 0.8 1.0)  
 (set-pen-width 0.5) ;; narrow line
 (draw-ellipse 80.0 80.0 50.0 50.0) ;; x,y, width, height
@@ -188,6 +190,7 @@ The shape commands can fill a shape; using a fill colour.
 #### Ellipse Filling
 
 ```scheme
+(image-size 800 600) 
 (fill-colour 0.8 0.4 0.8 1.0)  
 (fill-ellipse 80.0 80.0 50.0 50.0) ;; x,y, width, height
 (show 1)
@@ -198,6 +201,7 @@ The shape commands can fill a shape; using a fill colour.
 #### Rectangle filling
 
 ```scheme
+(image-size 800 600) 
 (clear-image 0.0 0.0 0.0 1.0)
 (pen-width 3.5)	   			;; thick line	
 (fill-rect 10.0 10.0 40.0 40.0) ;; x,y, width height
@@ -334,7 +338,7 @@ Draws a Koch fractal line
     (map get-line tree)
     (show 1)))
  
-
+(image-size 800 600) 
 (draw-tree)
 
 ```
@@ -355,7 +359,8 @@ Seems slow; this is intentional as every line is displayed when it is added.
             (round y)
             (round x1)
             (round y1))))
- 
+
+(image-size 800 600)  
 (draw-tree) 
 ```
 
