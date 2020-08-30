@@ -16,6 +16,7 @@ The image file formats understood by the loader are JPEG and PNG files.
 Loading a sprite from a file is straightforward.
 
 ```Scheme
+(image-size 800 600) 
 (load-sprites "images/A1.png" 10)	
 (draw-sprite 10 100.0 100.0)
 (show 1)	
@@ -54,6 +55,7 @@ A sprite can be drawn by displaying it on the screen with draw-sprite.
 Display the sprite we drew the ellipse onto
 
 ```Scheme
+(image-size 800 600) 
 (clear-image 0.0 0.0 0.0 1.0)
 (draw-sprite 50 200.0 200.0)
 (show 1)
@@ -77,6 +79,7 @@ This is not typically a problem; but be aware of the behaviour if you close a gr
 Sprites may be drawn entirely (or partially drawn from a part of a "sprite sheet".)
 
 ```Scheme
+ (image-size 800 600) 
  (draw-sprite 10 100.0 100.0)
  (show 1)
 ```
@@ -86,6 +89,7 @@ Will draw the full sprite in bank 10 on the screen at position 100.0,100.0
 Direct2D can also rotate and scale a sprite for us.
 
 ```Scheme
+(image-size 800 600) 
 (draw-scaled-rotated-sprite 10 200.0 200.0 45.0 1.5)  
 (show 1)
 ```
@@ -100,6 +104,7 @@ For this you need to provide the destination and the source rectangles.
 
 ```Scheme
 
+(image-size 800 600) 
 (clear-image 0.0 0.0 0.0 1.0)
 
 (load-sprites "images/explosion.png" 12)
