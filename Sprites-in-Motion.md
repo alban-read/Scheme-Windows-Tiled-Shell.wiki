@@ -9,7 +9,7 @@ Lets start with a static scene; the hero at the bottom of the screen.
 The invaders are in a line at the top.
 
 ```Scheme
-
+(image-size 800 600) 
 (clear-image 0.0 0.0 0.0 1.0)
 
 (load-sprites "images/bg1.jpg" 0)	
@@ -63,7 +63,7 @@ The same scene is now drawn using the more meaningful functions.
 
 
 ```Scheme
-
+(image-size 800 600) 
 (load-all-sprites)
 (clear-scene)
 (draw-invaders 120.0 20.0)
@@ -85,6 +85,7 @@ We can see that drawing the scene will require the hero and invaders positions a
 Now it is easy to try the scene out with different positions.
 
 ```Scheme
+(image-size 800 600) 
 (draw-scene 140.0 168.0 20.0)
 (show 0)
 ```
@@ -489,6 +490,7 @@ Time to recap again; our code now looks like this.
 And can be run with the timer function.
 
 ```Scheme
+(image-size 800 600) 
 (set-every-function 1000 33 0 
 		(lambda ()
 		  (game-step)(gc)))
