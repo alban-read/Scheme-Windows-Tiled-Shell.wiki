@@ -40,7 +40,6 @@ The image is drawn slowly using a timer for animation.
 
 ```Scheme
 
-(image-size 300 500)
 
 ;; fractal fern 
 (define x 150.0)
@@ -84,7 +83,7 @@ The image is drawn slowly using a timer for animation.
       (transform) (draw-point))))
 
  
-(clear-image 0.0 0.0 0.0 1.0)
+(image-size 300 500)
 
 ;; draws the fern as a step function.
 (set-every-function 1000 33 1 
@@ -148,7 +147,6 @@ A line has a colour and a pen width
 
 ```scheme
 (image-size 800 600) 
-(clear-image 0.0 0.0 0.0 1.0)
 (line-colour 0.0 1.0 0.0 1.0)  
 (pen-width 1.2)	 
 (draw-line 10.0 10.0 200.0 200.0) ;; draw a line
@@ -164,7 +162,6 @@ The shape commands can draw a shape; using a line colour and pen width.
 
 ```scheme
 (image-size 800 600) 
-(clear-image 0.0 0.0 0.0 1.0)
 (line-colour 0.8 0.4 0.8 1.0)   ;; purple
 (pen-width 3.5)	   		;; thick line	
 (draw-rect 10.0 10.0 40.0 40.0) ;; x,y, width height
@@ -202,7 +199,6 @@ The shape commands can fill a shape; using a fill colour.
 
 ```scheme
 (image-size 800 600) 
-(clear-image 0.0 0.0 0.0 1.0)
 (pen-width 3.5)	   			;; thick line	
 (fill-rect 10.0 10.0 40.0 40.0) ;; x,y, width height
 (show 1)
@@ -279,7 +275,6 @@ The shape commands can fill a shape; using a fill colour.
             (draw-line x4 y4 x2 y2))))))
 
 (image-size 800 600)        
-(clear-image 0.0 0.0 0.0 1.0)
 (pen-width 1.4)	 
 (for i from 1 to 4
  (line-colour (random 1.0) (random 1.0) (random 1.0) 1.0)
@@ -346,8 +341,7 @@ Draws a Koch fractal line
 Seems slow; this is intentional as every line is displayed when it is added.
 
 ```Scheme
- (clear-image 0.0 0.0 0.0 1.0) 
- (show 0)
+ 
  
  (define draw-a-line 
         (lambda (x y x1 y1 s) 
@@ -391,8 +385,6 @@ Draws the tree at once.
 ;;
 
 (image-size 800 600)  
-(clear-image 0.0 0.0 0.0 1.0)
-
 (random-lines 300)(show 1)
 ```
 
@@ -485,6 +477,7 @@ Draws the tree at once.
  
  
 (image-size 800 600)  
+
 (set-every-function 1000 33 1 
 		(lambda ()
 		  (safely circle-step)))
