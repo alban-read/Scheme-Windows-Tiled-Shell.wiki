@@ -168,8 +168,7 @@ The filter function can be used to create a new list with the off-screen element
                (cdr (assq 'right keys)))
 		(set! h-xn (+ h-xn 2.0)))))
 
-(load-all-sprites)
-(enemy-wave-one)
+
 
 (define game-step 
   (lambda ()
@@ -185,6 +184,8 @@ The filter function can be used to create a new list with the off-screen element
 
 
 (image-size 800 600) 
+(load-all-sprites)
+(enemy-wave-one)
 (set-every-function 1000 16 2 
 		(lambda ()
 		  (game-step)(gc)))
