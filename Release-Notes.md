@@ -2,6 +2,7 @@
 ## Release Notes
 
 September 2020 
+- Improved escape key handling; and adapted periodic gc.
 
 
 August 2020 minimal Direct2D "Leading Edge" edition.
