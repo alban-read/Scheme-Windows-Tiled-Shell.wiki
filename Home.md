@@ -1,10 +1,10 @@
 ### Welcome to the Scheme-Windows-Tiled-Shell wiki!
 
-This is the actively maintained forward looking version of this application; built for Windows 10 rather than Windows 7.
+This is the actively maintained forward looking version of this application.
 
 It supports direct2D graphics; the new Edge/Chrome WebView2; current sound libraries; latest windows library.
 
-The only downside is you need modern software - a fast graphics card is useful also.
+The only downside is you need modern software - a good graphics card is recommended also.
 
 This Wiki is best viewed in the application; as the examples can be run by the app.
 
