@@ -4,11 +4,10 @@ This is the actively maintained forward looking version of this application; bui
 
 It supports direct2D graphics; the new Edge/Chrome WebView2; current sound libraries; latest windows library.
 
-The only downside is you need modern software and a dedicated graphics card.
+The only downside is you need modern software - a fast graphics card is useful also.
 
-This documentation is best viewed in the application; as the examples can be run by the app.
+This Wiki is best viewed in the application; as the examples can be run by the app.
 
-Save your work; the text panes are for transient evaluation; when writing code save your work in an editor; I use notepad++.
 
 ### Topics
 
