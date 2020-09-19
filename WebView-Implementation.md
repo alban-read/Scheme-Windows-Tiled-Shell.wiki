@@ -1,6 +1,9 @@
 ### WebView
 
-Using the WebView for Documentation is the goal in this application; it is nice that examples can be executed; it makes the documentation a little more interactive.
+Using the WebView for Documentation is the goal in this application; it is nice that examples can be executed; it makes the documentation a little more interactive and a little less dull.
+
+### The WebView2 is required this can be installed from here:-
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/
 
 ### Implementation notes.
 
@@ -9,8 +12,6 @@ Previous versions of this App used the embedded Internet Explorer web view.
 This versions uses the Chromium based Edge WebView2.
 
 The Documentation Pane; is based on the new Edge browser built into modern versions of Windows 10.
-
-The WebView is still very new; it requires the beta of Edge to be installed.  Hopefully in the next couple of years; all Windows 10 users will use a version of Edge that works without installing anything additional, that being in my mind the entire point of using operating system features.
 
 ### Interface between the view and Scheme.
 
