@@ -2,15 +2,15 @@
 
 ### <a name="the-gui">The workspace</a>
 
-Provides a tiled workspace; based on three text panes; a graphics pane; and an html pane.
+Provides a tiled workspace; based on three text panes; a graphics pane; and an documentation (HTML view) pane.
 
-The tiled panes can be rearranged into a few common arrangements using the Docking menu.
+The tiled panes can be rearranged into a few common arrangements using the Arrange menu.
 
-Assuming a default layout; you enter an expression in the top evaluator pane.
+Assuming the default layouts; you enter an expression in the top evaluator pane.
 
 When you execute the expression the results are displayed in the lower pane; any output is printed on the transcript to the right.
 
-The script, its results and its output are separated. 
+The script, its results and its output are separate. 
 
 These are all scrolling text views.
 
@@ -20,14 +20,15 @@ Or you can run the entire view; using **control+return**.
 
 The text panes support drag and drop; you can drag a scheme script file for example into a pane.  You can also drag in selected text.
 
+The file menu allows scripts to be loaded and saved using the expression evaluator pane; suitable for small scripts.
+
 Scheme scripts are syntax highlighted and brackets are matched.
 
 [Keys](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/wiki/Keys)
 
 **Not a file editor**
 
-- The tiles are not backed to a file anywhere; they are for interacting with Scheme.
-- They are also cleared when you re-arrange the layout using the docking menu.
+- The evaluator pane can be used when working on small scripts and for interacting with Scheme.
 - When working I typically test functions in the evaluator pane; while adding them to a file open in an editor. I use notepad++.
 
 #### Programming fonts
@@ -35,6 +36,9 @@ Scheme scripts are syntax highlighted and brackets are matched.
 If you install one of the following coding fonts; the text panes will attempt to use them; in this order
 
 Hack, Deja Vu Sans Mono, Droid Sans Mono, ibm3270 otherwise Consolas.
+
+There is a font selection menu.
+
 
 
 ### <a name="browser-pane">The browser pane</a>
@@ -44,7 +48,6 @@ This pane exists for application documentation (such as this document.)
 Selecting some text and pressing **shift-return** in the browser pane evaluates the selection.
 
 This browser view is potentially fully programmable; but is used here for online documentation. 
-
 
 
 ------
@@ -112,7 +115,7 @@ In this order (based on probability):-
 - The app now checks for the escape key in every frame of animations running in the "every timer". 
 - Checks the script queue for pending work; and clears it.
 - Simulates a user typing control-c into a terminal when the escape key is pressed.
-
+- The Scheme menu can interrupt scheme; this is exactly the same as pressing escape.
 
 The app checks for escape in a fairly convoluted way; that required an extra function to be added to the scheme source code and use of the scheme timer.
 
