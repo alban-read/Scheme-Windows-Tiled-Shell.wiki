@@ -2,8 +2,12 @@
 ## Release Notes
 
 September 2020 
-- Improved escape key handling; and adapted periodic gc.
 
+- Added Edit menu since this is expected in Windows apps.
+- Added Scheme Menu for executing and interrupting scheme from the menu bar.
+- Added file load/save behaviour to reduce the need for a separate editor when editing small scripts.
+- Added a minimal file menu; that can open a file from the scripts folder; create a new file; save a file and so on.
+- Improved escape key handling; and adapted periodic gc.
 
 August 2020 minimal Direct2D "Leading Edge" edition.
 
