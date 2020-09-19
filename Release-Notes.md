@@ -43,9 +43,11 @@ Latest version of Cisco Chez Scheme is 9.5.3
 
 ## Requirements
 
+A 64 bit PC with a graphics card or reasonable integrated graphics.
+
 Windows 10 latest version
 
-Edge Browser (from Beta Channel)
+The new Webview2 
 
 Internet access (for documentation.)
 
