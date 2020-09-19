@@ -26,8 +26,6 @@ Scheme scripts are syntax highlighted and brackets are matched.
 
 **Not a file editor**
 
-- The tiles are not backed to a file anywhere; they are for interacting with Scheme.
-- They are also cleared when you re-arrange the layout using the docking menu.
 - When working I typically test functions in the evaluator pane; while adding them to a file open in an editor. I use notepad++.
 
 ### <a name="browser-pane">The browser pane</a>
