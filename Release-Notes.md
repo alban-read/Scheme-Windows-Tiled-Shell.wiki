@@ -1,6 +1,12 @@
 
 ## Release Notes
 
+April 2021
+
+- Minor corrections on the C side
+- Update to latest Chez.
+- Added notes on building Chez.
+
 September 2020 
 
 - Added Edit menu since this is expected in Windows apps.
@@ -47,7 +53,8 @@ A 64 bit PC with a graphics card or reasonable integrated graphics.
 
 Windows 10 latest version
 
-The new Webview2 
+The new Webview2 (evergreen installer is best.)
+(get webview)[https://developer.microsoft.com/en-us/microsoft-edge/webview2/]
 
 Internet access (for documentation.)
 
