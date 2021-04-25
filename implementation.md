@@ -30,7 +30,8 @@ The R6RS core of the Chez Scheme language is described in [The Scheme Programmin
 **Keeping up to date**
 
 - This is the most modern 'bleeding edge' version of the application at the time of writing.
-  - That does mean you need to be using the Edge Browser from the BETA channel; despite the name this is the 2nd most conservative and safe channel.
+- The new WebView is now standard in Windows 10 the evergreen installer is best 
+- - [get webview](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
 - The version of scheme (kernel and boot files) used; can be unmodified; the app will work with the DLLS from the Chez Scheme windows binary installer.
   - The version included has had two functions added to the kernel to translate the escape key into a control/c interrupt; and that is the only change
 -  vcpkg a Microsoft c++ package manager is used for other library code.
