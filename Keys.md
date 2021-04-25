@@ -4,9 +4,9 @@
 
 The text panes I believe like a normal windows app.
 
-**shift-return** evaluates the selection
+**shift-return** evaluates the selected text.
 
-**ctrl-return** evaluates the pane.
+**ctrl-return** evaluates the selected pane. (the pain with the dark blue heading.)
 
 Zoom in and out with **ctrl-mouse scroll**
 
@@ -42,7 +42,7 @@ Zoom in and out with **ctrl-mouse scroll**
 
 ## Keys in the browser panes
 
-**alt-left-arrow**  - goes back
+**alt-left-arrow**  - goes back a page.
 
 **shift-return** evaluates the selection
 
