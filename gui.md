@@ -142,7 +142,7 @@ The combined effect is to :-
 
 - Stop any animations and clear the image viewer.
 - Cancel any pending work in the queue.
-- Cancel any running task in Scheme in a few moments time.
+- ATTEMPT and often FAIL to Cancel any running task in Scheme in a few moments time.
 - Get ready to run new commands.
 
 
