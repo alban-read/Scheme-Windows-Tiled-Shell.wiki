@@ -29,11 +29,11 @@ The R6RS core of the Chez Scheme language is described in [The Scheme Programmin
 
 **Keeping up to date**
 
-- This is the most modern 'bleeding edge' version of the application at the time of writing.
-- The new WebView is now standard in Windows 10 the evergreen installer is best 
-- - [get webview](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
+- This is the most modern version of the application.
+- The new WebView this uses for documentation is now standard in Windows 10; using the evergreen installer is best 
+ - [get webview](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
 - The version of scheme (kernel and boot files) used; can be unmodified; the app will work with the DLLS from the Chez Scheme windows binary installer.
-  - The version included has had two functions added to the kernel to translate the escape key into a control/c interrupt; and that is the only change
+- The version included has had two functions added to scheme to translate the escape key into a control/c interrupt.
 -  vcpkg a Microsoft c++ package manager is used for other library code.
 -  nupkg is used for operating system code; direct 2D; edge browser; whatever helpers these all need.
 - There are solutions for the C++ projects that run in Visual Studio 2017-2019; they assume vcpkg exists .
@@ -56,17 +56,17 @@ From the C++ worlds perspective
 
 In the real world I tend to link in DLLs from other C libraries and create scheme libraries.
 
-When doing that you can use Scheme either as a way of automating C++ functions; or you can regard the C++ app as a number of functions that act as extensions  to Scheme.
+When doing that you can view Scheme as a way of automating C++ functions; or you can regard the C++ app as a number of functions that act as extensions to Scheme; both are true.
 
-A program is either a Script in Scheme or a C++ application with Scheme scripting; either view works.
+The program is either a Script in Scheme or a C++ application with Scheme scripting.
 
 ##### Composition of the app
 
 This App uses Win32cpp a Win32 library (it is 64 bit; the 32 is the name of the Windows API); this App includes only view related things; like the scintilla text editor; the Direct2D graphics pane; and the windows browser pane.
 
-Chez Scheme designed for the terminal; is composed of an application; a shared library kernel; and boot files (containing compiled scheme code and data.)
+Chez Scheme is designed for a terminal; Chez is composed of an application; a shared library kernel; and boot files (containing compiled scheme code and data.)
 
-This application replaces the windows console exe; with a windows GUI exe; keeping the shared library kernel and boot files; to run the Scheme compiling interpreter.
+This application replaces the application; the windows console exe - with a windows GUI exe; keeping the shared library kernel and boot files; to run the Scheme compiling interpreter.
 
 Some challenges are that the kernel and boot file code; still think they are running in a terminal; so various streams need to be redirected; keyboard interrupts are awkward; interactive debugger and expeditor are not supported (yet) and so on.
 
@@ -78,24 +78,24 @@ The scheme engine is linked in directly and called on a thread; functions have b
 
 As each scheme expression is invoked; a call is made to scheme on a scheme thread.
 
-- Only a single scheme thread is active. 
-- The Scheme script from the evaluation pane is sent to the Scheme thread.
-- The App has several of its own threads; so you can carry on editing while scheme runs the latest expression.
-- A queue of expressions may build up for the scheme thread.
+- Only a single scheme thread is active. (non threaded scheme.)
+- A Scheme script from the evaluation pane is sent to the Scheme thread.
+- The App has several of its own threads; so you can carry on editing text while scheme is running the latest expression.
+- A queue of expressions may build up for the scheme thread to execute.
 
 ##### Garbage collection in the App
 
-Scheme is a a garbage collected language; lots of little items get created all the time; and they are automatically deleted when no longer needed. Chez Scheme has the interesting and famous big bag of pages garbage collector.
+Scheme is a a garbage collected language; lots of small items are created all the time; and they are automatically deleted when no longer needed. Chez Scheme has the interesting and famous big bag of pages garbage collector.
 
-When using the App; the Apps threads are always active while the scheme engine is probably doing nothing a lot of the time; it is not running all the time in an idle loop; as it does when it runs in a terminal.
+When using the App; the Apps threads are always active while the scheme engine is probably doing nothing a lot of the time; it is not running all the time in an idle loop; as Scheme does when it runs in a terminal.
 
-Periodically the App asks scheme (when it is idle) to wake up and do some garbage collection; this call actually triggers the heuristics in the Scheme engine; that triggers collection after N function calls. 
+Periodically the App asks scheme (when it is idle) to wake up and do some garbage collection; this call actually triggers the heuristics in the Scheme engine; that trigger collections after N function calls. 
 
-This is because garbage can build up whenever a Scheme function runs; and while scheme is not constantly running to tidy up after itself. 
+This is needed because garbage builds up whenever a Scheme function runs; and scheme is not constantly running to tidy up after itself. 
 
-This means in the App the memory usage can be very `bursty`; it is smoother in the terminal; as the collector is running more frequently in the terminal; and less frequently in the App.
+This means in the App the memory usage can be `bursty`; it is smoother in the terminal; as the collector is running more frequently in the terminal; and less frequently in the App.
 
-None the less as you run the GUI you will see the memory is fairly aggressively repossessed over time.
+None the less as you run the GUI you will see the memory aggressively repossessed over time.
 
 This also the reason why the CPU usage of the app seldom drops to 0; it often has (a very small) CPU overhead; as it wakes up the Scheme engine periodically.
 
@@ -109,15 +109,17 @@ There is a thread in the App that asks Scheme to tidy up periodically.
 
 The application displays a workspace;  with a fixed number of tiled panes.
 
-You can move these; and change their size; they never overlap; this is intentional.
+You can move these around; and change their size; they never overlap; this is intentional.
 
 Typically these panes contain text; there is also browser pane; meant for documentation.
 
-There is an image pane; that displays graphics; It is like a scratch pane; for when you are working on a graphical function.
+There is an image pane; that displays graphics; it can be used to create a graphical function.
 
-The concept here is not to create an IDE or even a replace an editor; the concept is to create an interactive workspace-like alternative to a terminal. On Mac OS classic there were workspaces and *programmers workbenches* long before there were terminals in OSX; and *I preferred those.*
+The concept here is not to create an IDE or even a replace an editor; the concept is to create an interactive workspace-like alternative to the terminal. 
 
-Unlike a terminal - in a workspace results are captured rather than flying past the screen; there is a separate pane for storing messages from functions; distinct from a pane for results from functions and so on.
+On Mac OS classic there used to be *programmers workbenches* long before there were terminals in OSX; and *I preferred those.*
+
+Unlike a terminal - in a workspace, the results are captured rather than flying past the screen; there is a separate pane for storing messages from functions; distinct from a pane for results from functions and so on.
 
 You can do things like select *parts of a function* and evaluate them; using  shift return.
 
@@ -127,15 +129,15 @@ There is one scheme interpreter in the application; not one per thread; when you
 
 ##### Implementation of the App
 
-This is a 64bit; Win32 application; based on the very nice Win32cpp library.
+This is a 64bit; Win32 application; based on the very nice Win32cpp library; which provides the views.
 
 - Win32cpp is a MIT licensed open source library; and has only been slightly changed. 
 - It is a light weight way to write Windows applications in C++.
 - The library provides the tiled docking container.
 
-The application contains docks within tiled views; I think of these as panes in a tiled workspace; you can move them around; and change their size; they do not overlap; this is intentional.
+The application contains docks within tiled views; I think of these as panes in a tiled workspace; you can move them around; and change their size; they do not overlap.
 
-The Scintilla text editor component is used for the text views; Scintilla is a programmable text editor for embedding in applications; as a pure text editor; it should be quick.
+The Scintilla text editor component is used for the text views; Scintilla is a programmable text editor for embedding in applications; it is a pure text editor widely used in many applications, and should be quick.
 
 This workspace is bound to the Scheme engine 
 
@@ -153,7 +155,7 @@ In the scheme library there is a function the GUI uses to evaluate an expression
 
 #### Recompile this application
 
-Some of the functions in this code; were fairly old C code; and some use quite new modern C++ functions; it contains parts written years apart; in different styles; and merged together; so not ideal; I am working to modernize it; using the latest production versions of C/C++ available. 
+Some of the functions in this code; are fairly old C code; and some use quite new modern C++ functions; it contains parts written years apart; in different styles; and merged together; this is not ideal; I am working to modernize it slowly.
 
 Obviously writing C++ is not my thing; I like Scheme.
 
@@ -161,17 +163,21 @@ None the less it is not hard to compile this App; using the visual studio soluti
 
 It can be harder to link in all the dependencies; the good news is that I choose only library code that is available in vcpkg or that is now part of the base OS from Nuget.
 
-You need to install vpckg; download and compile a couple of libraries; (re2, scilexer, fmt) and visual studio will find it.
+You need to install vpckg; download and compile a couple of libraries; (scilexer, fmt) and visual studio will find it.
 
 To compile scheme; you need scheme; all the scheme parts; can be taken directly from the Windows binary Chez Scheme installer; I am using the **non threaded x64 version**; the Scheme parts can be completely unmodified; however the version shipped has a change to catch the escape key.
 
+Building Scheme on windows is slightly convoluted.
+
+
+
 #### Supporting more threads
 
-I would like to support the threaded version of Scheme; which was tagged as experimental for windows; when this project started.
+I would like to support the threaded version of Scheme; this was tagged as experimental for windows; when this project started.
 
-I have written some multi-threaded windows applications before; and the combination of windows, threads and C/C++ is not safe. Especially when it comes to *not crashing and losing all of your work*; which is a feature I value even more highly than speed.
+I have written some multi-threaded windows applications before; and the combination of windows, threads and C/C++ is not safe. Especially when it comes to *not crashing and losing all of your work*; stability is a feature I value more than speed.
 
-Obviously we can run more than one process; the scheme.exe file can run scripts; so spawning multiple processes is very possible; running multiple scheme engines in their own threads is also interesting to explore; although it looks difficult.
+Obviously we can run more than one process; the scheme.exe file can run scripts; spawning multiple processes is very possible; running multiple scheme engines in their own threads is also interesting to explore; although it looks difficult.
 
  
 
@@ -179,19 +185,17 @@ Obviously we can run more than one process; the scheme.exe file can run scripts;
 
 #### The ecological imperative for using C++ and Lisp
 
-Stop killing the planet by running dog slow interpreters on cloud computing super clusters.
+We should stop killing the planet by running dog slow interpreters on cloud computing super clusters.
 
 ![](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/blob/master/docs/Environmentalism.PNG)
 
 
-
-Or if you are in business 'stop wasting money.'
-
+Or if we are in business we should 'stop wasting money.'
 
 
 **Performance**
 
-Cisco Chez Scheme is the products of decades of work; and has a fast optimizing nano-pass-compiler; that converts a scheme library to fast machine code.
+Cisco Chez Scheme is the products of decades of work; has a fast optimizing compiler that converts a scheme library to fast machine code.
 
 The best speed comes from the use of compiled scheme library code; see the user guide; linked from the help page.
 
@@ -201,7 +205,7 @@ Even scheme that is just evaluated at the top level is very fast.
 
 Code defined in a scheme library; is faster than code in the top-level; although all code is compiled; the top level is not a static environment so it is slower.
 
- You can use the scheme time function to time your functions.
+You can use the scheme time function to time your scheme functions.
 
 
 
