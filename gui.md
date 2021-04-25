@@ -118,8 +118,10 @@ Lets not judge one other.
 ## <a name="the-escape-key">Escape key handler </a>
 
 *Be mindful; that some code can run away; and never stop; which may require you to kill the app.*
+
 *Attempts to trap the windows escape key do not always or often succeed*
-*Avoid writing infinite loops*
+
+*Try hard to avoid evaluating infinite loops*
 
 In this order (based on probability):-
 
