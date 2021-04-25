@@ -2,7 +2,15 @@
 
 ### <a name="the-gui">The workspace</a>
 
-Provides a tiled workspace; based on three text panes; a graphics pane; and an documentation (HTML view) pane.
+- Provides a tiled workspace 
+  - based on three text panes
+    - evaluator to edit and run scheme.
+    - results, displays the results.
+    - transcript, catches print/output statements.
+  - a graphics pane
+    - for generating 2D graphics/animations.
+  - a documentation pane (HTML view) pane.
+    - that allows interactive documentation.
 
 The tiled panes can be rearranged into a few common arrangements using the Arrange menu.
 
@@ -30,6 +38,7 @@ Scheme scripts are syntax highlighted and brackets are matched.
 
 - The evaluator pane can be used when working on small scripts and for interacting with Scheme.
 - When working I typically test functions in the evaluator pane; while adding them to a file open in an editor. I use notepad++.
+  - You can load and save scripts into the evaluator pane.
 
 #### Programming fonts
 
