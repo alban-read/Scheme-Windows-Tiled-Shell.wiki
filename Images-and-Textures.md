@@ -3,11 +3,9 @@
 
 These Sprites are tied to the hardware; ensure the image pane has been created; e.g. you can see it; when using these commands.
 
-Sprites are the classic name of small images that can be moved around a screen.
-
-A sprite is loaded from a file into a "memory bank" and later displayed at a position on the screen.
-
-Transparency is critical to sprites; in this case the alpha channel is used; where 0.0 is transparent.
+- Sprites are the classic name of small images that can be moved swiftly around a screen.
+- A sprite is loaded from a file into a "memory bank" and later displayed at a position on the screen.
+- Transparency is critical to sprites; in this case the alpha channel is used; where 0.0 is transparent.
 
 ### Load a Sprite
 
@@ -22,15 +20,13 @@ Loading a sprite from a file is straightforward.
 (show 1)	
 ```
 
-Will load a sprite into sprite bank #10 and display the whole thing.
-
-Using sprites to display small images is the normal way to work.
+- Will load a sprite into sprite bank #10 and display the whole thing.
+- Using sprites to display small images is the normal way to work.
 
 ### Make a sprite
 
-You can also make a sprite by drawing into one.
-
-This allows you to create sprites from drawings or from other sprites loaded earlier.
+- You can also make a sprite by drawing into one.
+- This allows you to create sprites from drawings or from other sprites loaded earlier.
 
 ```Scheme
 (make-sprite 50 80 80 
@@ -60,18 +56,14 @@ Display the sprite we drew the ellipse onto
 (draw-sprite 50 200.0 200.0)
 (show 1)
 ```
-Displaying the sprite; is now much more efficient than drawing the original ellipse was; meaning that it uses significantly less CPU time.
+- Displaying the sprite; is more efficient than drawing the ellipse; meaning that it uses significantly less CPU time.
+- You can compare the appearance and performance of circles and circles-sprites in the scripts folder.
+- Sprites are linked to the graphics hardware and are transient.
 
-You can compare the appearance and performance of circles and circles-sprites in the scripts folder.
-
-As mentioned sprites are linked to the graphics hardware and are transient.
-
-They can only be created after an image pane has been created.
-
-They are tied to that image pane; if the image pane (render target) is released these also become invalid; and need to be recreated/reloaded.
-
-This is not typically a problem; but be aware of the behaviour if you close a graphics pane; and re-open it; these are gone.
-
+key points about sprites
+- They can only be created after an image pane has been created.
+- They are tied to the image pane; if the image pane (render target) is released the sprites are also destroyed.
+- This is not typically a problem; be aware of the behaviour if you close a graphics pane; and re-open it; sprites are gone.
 
 
 ### Drawing Sprites
@@ -84,7 +76,7 @@ Sprites may be drawn entirely (or partially drawn from a part of a "sprite sheet
  (show 1)
 ```
 
-Will draw the full sprite in bank 10 on the screen at position 100.0,100.0
+Will draw the full sprite image from bank 10 on the screen at position 100.0,100.0
 
 Direct2D can also rotate and scale a sprite for us.
 
@@ -96,9 +88,8 @@ Direct2D can also rotate and scale a sprite for us.
 
 ### Drawing from a sprite sheet
 
-The render-sprite function displays a sprite "picked out" from a sprite sheet.
-
-You do this by choosing which part of the sheet to draw; and where to draw it.
+- The render-sprite function displays a sprite "picked out" from part of a sprite sheet.
+- You do this by choosing which part of the sheet to draw; and where to draw it.
 
 For this you need to provide the destination and the source rectangles.
 
@@ -123,16 +114,14 @@ For this you need to provide the destination and the source rectangles.
 	(render-explosion 100.0 100.0 f)
 	(show 1))
 
-
 ```
 
-A sprite sheet is a larger image; that contains many smaller images; typically but not required to be; in an consistent orderly arrangement.
+A sprite sheet is just a larger image; that contains many smaller images; typically but not required to be; in an consistent orderly arrangement.
 
 Imagine that you have an explosion to animate; and each frame is a 100 by 100 image. 
 
-You can place them in single explosions.png file; on grid of rows and columns.
-
-Give a frame number; you calculate the source in the sprite sheet.
+- You can place them in single explosions.png file; on grid of rows and columns.
+- Given a frame number; you calculate the source in the sprite sheet.
 
 Typically you would not draw all frames as fast as possible as done here; the frame for each active explosion needs to be incremented in your step function it would take 80 steps to display this one.
 
@@ -178,12 +167,14 @@ This can be used inside a step function; to control a game with the keyboard.
 
 **Stand alone player**
 
-Actually using a game in the image pane; is not an ideal user experience; although it is nice for writing a game.
+Actually using a game in the image pane; is not an ideal user experience; although it is nice for developing a game.
 
-Note that if you do find yourself writing an interesting animation or game; there is a single window 'player' app that runs most of these same commands and also includes sound playback.
+- I intend to use a player to run completed games.
+- This is not currently in synch with this application and will be updated.
+- The idea being to run the scripts tested here in that single window app; for deployment.
 
 https://github.com/alban-read/Scheme-Direct
 
-So once completed; you could package and run your final script in a single player window; instead of this entire workspace.
+So once completed; I would package and run the final script in the single window plater; instead of this entire workspace.
 
  
