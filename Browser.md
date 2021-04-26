@@ -41,6 +41,5 @@ The key point is that this application
 
 It is not wise to use the documentation view as a browser; without doing something more sophisticated with allow lists.
 
-You do need to be on the Edge Beta channel for this app; for the time being; I assume that when the webview is mature; this will not be necessary; note that the edge beta channel is the safer of the early release channels.
 
 
