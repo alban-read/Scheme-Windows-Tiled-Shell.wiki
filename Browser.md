@@ -20,11 +20,11 @@ This pane can contain code snippets like this
 
 ```
 
-You can select and execute these using shift-return.
+You can select and execute these using shift-return from inside the applications documentation pane.
 
 This pane can be useful for many things; such as displaying a help file; interacting with the programming scheme online book; or displaying some reports.  
 
-This view is intended for documentation; although it could be adapted into an entire user interface.
+This view is intended for documentation; although it could also be adapted into an entire user interface.
 
 The modern WebView2 is used; which is wonderful; except you currently need the very latest software to run it.
 
