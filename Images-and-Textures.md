@@ -5,7 +5,7 @@ These Sprites are tied to the hardware; ensure the image pane has been created; 
 
 - Sprites are the classic name of small images that can be moved swiftly around a screen.
 - A sprite is loaded from a file into a "memory bank" and later displayed at a position on the screen.
-- Transparency is critical to sprites; in this case the alpha channel is used; where 0.0 is transparent.
+- Transparency is critical to sprites; in this case the alpha channel is used for blending; where 0.0 is transparent.
 
 ### Load a Sprite
 
