@@ -17,13 +17,14 @@ September 2020
 
 August 2020 minimal Direct2D "Leading Edge" edition.
 
-- Dumped the offline documentation; if the internet fails; our civilisation has ended; good luck; read the source.
+- Dumped the offline documentation; using this Wiki.
+  - if the internet fails; our civilisation ended; good luck; read the source.
 - [optionally] Improved safety of functions called by the timer.
 - Added gradient fill functions for rectangles and ellipses.
 - Changed syntax colouring scheme to be more restrained.
 - Check for several common code fonts and use them if they are available.
 - Improved keyboard handling and control over keyboard handling.
-- Added a display list; and render mode 2; that uses the display list to batch commands.
+- Added a display list; and render mode 2; that uses the display list to batch graphics commands.
 - Added new standard arrangements for the tile layouts.
 - Added commands to draw into a sprite.
 - Added draw-batch and batch versions of the drawing commands.
