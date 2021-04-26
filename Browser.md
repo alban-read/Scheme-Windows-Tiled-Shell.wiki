@@ -20,7 +20,7 @@ This pane can contain code snippets like this
 
 ```
 
-You can select and execute these using shift-return from inside the applications documentation pane.
+You can select and evaluate code using shift-return from inside the applications documentation pane.
 
 This pane can be useful for many things; such as displaying a help file; interacting with the programming scheme online book; or displaying some reports.  
 
