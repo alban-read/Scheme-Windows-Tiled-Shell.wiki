@@ -33,13 +33,11 @@ To just use the scheme from the installer:-
 - The app essentially works with unmodified binary files; provided by the installer.
 - However you might want to modify scheme; if so you need to build it from source.
 
-
 Building Chez on Windows is based on text here
 
 https://github.com/cisco/ChezScheme/blob/main/BUILDING
 
 Unfortunately it means that we need to install linux on windows to build scheme.
-
 
 Since this experience also uses a terminal I recommend you install the new windows terminal from the App Store.
  
@@ -205,7 +203,6 @@ scheme interrupt itself when safe to do so.
 
 Close all your terminals; exit scheme; and reopen ubuntu.
 
-
 Now recompile the modified scheme; repeating the make step.
 
 cd /mnt/c/projects/ChezScheme
@@ -233,8 +230,6 @@ and copy .libs to here
 C:\projects\vcpkg\installed\x64-windows\lib
 
 
-
-
 The DLL for the scheme engine needs to be deployed e.g. added to release folder
 
 C:\projects\Shell2020\applications\TiledShell\ProjectFiles\x64\Release\boot
@@ -253,14 +248,13 @@ C:\projects\ChezScheme\a6nt\boot\a6nt
 
 Need to be copied to your release, debug and final distribution.
 
-
 You only need to do this when a new major version of scheme is released on github and only if you modify the files.
 
 Otherwise just copy the same files from the installed scheme.
 
 
-After putting scheme into all the right folders:
+After putting scheme components into all the right folders:
 
-Just use the project file to rebuild the shell app.
+Just use the visual studio project file to rebuild the shell app.
 
 The shell.exe file created should actually work; it will tend to explode quickly if anything is wrong.
