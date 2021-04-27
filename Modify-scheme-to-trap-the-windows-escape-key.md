@@ -15,7 +15,7 @@ A good way to install C++ libraries is to use vcpkg
    - .\vcpkg\vcpkg install fmt:x64-windows
 
 
-### Unmodified chez
+### Unmodified Chez Scheme
 
 Grab the binary code (lib and dll) from the chez installer
 
