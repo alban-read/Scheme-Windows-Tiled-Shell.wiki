@@ -1,5 +1,7 @@
 ### Things needed to update the scheme engine
 
+*These notes cover the need to modify and rebuild Chez Scheme on Windows from source in order to add a feature.*
+
 - A Windows C++ compiler.
   - get Visual Studio Community
      - from https://visualstudio.microsoft.com/vs/community/
