@@ -102,7 +102,9 @@ In this order (based on probability):-
 
 - The app now checks for the escape key in every frame of animations running in the "every timer". 
 - Checks the script queue for pending work; and clears it.
-- Simulates a user typing control-c into a terminal when the escape key is pressed.
+- For a long escape key press (the key is pressed and held.)
+  - Opens a message box allowing the user to simulate control-c 
+  - Simulates control-c.
 
 
 The app checks for escape in a fairly convoluted way; that required an extra function to be added to the scheme source code and use of the scheme timer.
