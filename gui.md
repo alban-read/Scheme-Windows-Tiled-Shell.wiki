@@ -127,8 +127,8 @@ In this order (based on probability):-
 
 - The app now checks for the escape key in every frame of animations running in the "every timer". 
 - Checks the script queue for pending work; and clears it.
-- Simulates a user typing control-c into a terminal when the escape key is pressed.
-- The Scheme menu can interrupt scheme; this is exactly the same as pressing escape.
+- Opens a message box allowing a user to simulate typing control-c into a terminal when the escape key is pressed and held down.
+- The Scheme menu can interrupt scheme; this is exactly the same as pressing escape briefly.
 
 The app checks for escape in a fairly convoluted way; that required an extra function to be added to the scheme source code and use of the scheme timer.
 
@@ -140,14 +140,17 @@ In this way we avoid intervening in normal code execution in a way that usually 
 
 In addition other escape key watchers exist in the application.
 
-When the application sees escape it will cancel any animations; drain the script queue of any pending requests; stop running things; and unlock any mutexes.
+When the application sees escape it will cancel any animations; drain the script queue of any pending requests; stop running things; and unlock any mutexes; often this is enough.
 
 The combined effect is to :-
 
 - Stop any animations and clear the image viewer.
 - Cancel any pending work in the queue.
-- ATTEMPT and often FAIL to Cancel any running task in Scheme in a few moments time.
 - Get ready to run new commands.
+
+If Scheme is in an infinite loop that never ends; the user can press and hold down escape.
+- A long escape key press will then raise a message box.
+  - The user can choose then to simulate control-c to scheme.
 
 
 **Checking the escape key status**
