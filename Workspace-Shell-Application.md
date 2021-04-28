@@ -111,7 +111,8 @@ The app checks for escape in a fairly convoluted way; that required an extra fun
 
 As Scheme runs; at safe points; it checks to see if there are any error conditions; the in-scheme escape key handler works by politely creating a keyboard interrupt. 
 
-That interrupt sets a timer that later raises an escape key pressed error; it does this safely in a few cycles time.  This is how it is polite.
+- That interrupt sets a timer that later raises an escape key pressed error; it does this safely in a few cycles time.
+  - This is how it is polite.
 
 In this way we avoid intervening in normal code execution in a way that usually causes a crash.
 
@@ -157,7 +158,7 @@ So we have :-
   (loop (+ 1 i)))
 ```
 
-This user side check is still useful if you decide to use the unmodified Chez Scheme DLLS.
+This user side check is still useful/essential if you decide to use the unmodified Chez Scheme DLLS.
 
  
 
