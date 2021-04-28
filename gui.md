@@ -2,14 +2,14 @@
 
 ### <a name="the-gui">The workspace</a>
 
-- Provides a tiled workspace 
+- Provides a tiled workspace with up to five panes. 
   - based on three text panes
     - evaluator to edit and run scheme.
     - results, displays the results.
     - transcript, catches print/output statements.
-  - a graphics pane
+  - one graphics pane
     - for generating 2D graphics/animations.
-  - a documentation pane (HTML view) pane.
+  - one documentation pane (HTML view) pane.
     - that allows interactive documentation.
 
 The tiled panes can be rearranged into a few common arrangements using the Arrange menu.
