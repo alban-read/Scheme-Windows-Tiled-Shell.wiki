@@ -30,13 +30,13 @@ The R6RS core of the Chez Scheme language is described in [The Scheme Programmin
 **Keeping up to date**
 
 - This is the most modern version of the application.
-- The new WebView this uses for documentation is now standard in Windows 10; using the evergreen installer is best 
- - [get webview](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
-- The version of scheme (kernel and boot files) used; can be unmodified; the app will work with the DLLS from the Chez Scheme windows binary installer.
+- The new WebView this uses for documentation is now standard in Windows 10 
+ - using the Microsoft evergreen installer is best [get webview](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
+- The version of scheme (kernel and boot files) used; can be unmodified; the app will work with the standard DLLS from the Chez Scheme windows binary installer.
 - The version included has had two functions added to scheme to translate the escape key into a control/c interrupt.
 -  vcpkg a Microsoft c++ package manager is used for other library code.
 -  nupkg is used for operating system code; direct 2D; edge browser; whatever helpers these all need.
-- There are solutions for the C++ projects that run in Visual Studio 2017-2019; they assume vcpkg exists .
+- There are solutions for the C++ projects that run in Visual Studio 2017-2019; these assume vcpkg exists .
 
 
 
@@ -157,7 +157,7 @@ In the scheme library there is a function the GUI uses to evaluate an expression
 
 Some of the functions in this code; are fairly old C code; and some use quite new modern C++ functions; it contains parts written years apart; in different styles; and merged together; this is not ideal; I am working to modernize it slowly.
 
-Obviously writing C++ is not my thing; I like Scheme.
+Obviously writing C++ is not my thing.
 
 None the less it is not hard to compile this App; using the visual studio solution. 
 
@@ -165,9 +165,9 @@ It can be harder to link in all the dependencies; the good news is that I choose
 
 You need to install vpckg; download and compile a couple of libraries; (scilexer, fmt) and visual studio will find it.
 
-To compile scheme; you need scheme; all the scheme parts; can be taken directly from the Windows binary Chez Scheme installer; I am using the **non threaded x64 version**; the Scheme parts can be completely unmodified; however the version shipped has a change to catch the escape key.
+To compile scheme; you do need scheme; all the scheme parts; can be taken directly from the Windows binary Chez Scheme installer; I am using the **non threaded x64 version**; the Scheme parts can be completely unmodified; however the version shipped has a change to catch the escape key.
 
-Building Scheme on windows is slightly convoluted.
+Building Scheme on windows is slightly convoluted; and covered elsewhere in the wiki.
 
 
 
@@ -175,7 +175,7 @@ Building Scheme on windows is slightly convoluted.
 
 I would like to support the threaded version of Scheme; this was tagged as experimental for windows; when this project started.
 
-I have written some multi-threaded windows applications before; and the combination of windows, threads and C/C++ is not safe. Especially when it comes to *not crashing and losing all of your work*; stability is a feature I value more than speed.
+I have written some multi-threaded windows applications before; the combination of windows, threads and C/C++ is not safe. Especially when it comes to *not crashing and losing all of your work*; stability is a feature I value more than speed.
 
 Obviously we can run more than one process; the scheme.exe file can run scripts; spawning multiple processes is very possible; running multiple scheme engines in their own threads is also interesting to explore; although it looks difficult.
 
