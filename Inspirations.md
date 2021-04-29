@@ -4,23 +4,27 @@
 Whatever has happened, will happen again; 
 whatever has been done, will be done again." 
 
-### The 1980s
+### Oberon System
 
-Working with primitive editors on teletypes and green or amber screens.
-
-Inspired me not to work like that if I could possibly avoid it.
+- Tiled panes.
+- Text is an executable object.
+- Dynamic module loading.
+- Interactive.
+- Persistent text.
 
 ### Macintosh Programmers Workbench
-
-This was a civilised way to edit and run code.
+- This was a civilised way to edit and run code.
 
 ### BASIC on Micros
+- Interactive and immediate.
 
-It was interactive and immediate.
+### Sprites on 8bit systems
+- Fun.
 
-### Sprites
 
-Are fun.
+
+
+
 
 
 
