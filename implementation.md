@@ -76,15 +76,14 @@ The App provides views as arrangeable panes or tiles for text, graphics, documen
 
 And connects to Scheme
 
-From the C++ worlds perspective
 
-- The app is a workspace that allows you to write and run Scheme code.
+The Windows app is a workspace alternative to a terminal, that allows you to interactively write and run Scheme code.
 
-In the real world I tend to link in DLLs from other C libraries and create scheme libraries.
+- Scheme can be used to script C++ functions published by the App or published by additional DLLs.
+- The C++ App provides a number of functions that act as extension functions to Scheme.
+- The C++ App provides simplified access to the Windows operating system.
 
-When doing that you can view Scheme as a way of automating C++ functions; or you can regard the C++ app as a number of functions that act as extensions to Scheme; both are true.
-
-The program is either a Script in Scheme or a C++ application with Scheme scripting.
+The program can be thought of as either a Script in Scheme with extensions or a C++ application with Scheme as a scripting language. 
 
 ##### Composition of the app
 
@@ -92,21 +91,22 @@ This App uses Win32cpp a Win32 library (it is 64 bit; the 32 is the name of the 
 
 Chez Scheme is designed for a terminal; Chez is composed of an application; a shared library kernel; and boot files (containing compiled scheme code and data.)
 
-This application replaces the application; the windows console exe - with a windows GUI exe; keeping the shared library kernel and boot files; to run the Scheme compiling interpreter.
+This application replaces the console application, with a windows GUI exe; loading the shared library kernel and boot files; used to run the Scheme compiling interpreter.
 
 Some challenges are that the kernel and boot file code; still think they are running in a terminal; so various streams need to be redirected; keyboard interrupts are awkward; interactive debugger and expeditor are not supported (yet) and so on.
 
 ##### binding to engine
 
-The scheme engine is linked in directly and called on a thread; functions have been added to scheme in the extension libraries; so that the app has functions in scheme to talk to.
+The scheme engine is linked in directly and called on a thread; functions have been added to scheme in the script extension libraries; so the app has functions on the scheme side to talk to.
 
 - The app calls into scheme functions.
 
-As each scheme expression is invoked; a call is made to scheme on a scheme thread.
+As each scheme expression is invoked; a call is made to scheme on the scheme thread.
 
 - Only a single scheme thread is active. (non threaded scheme.)
 - A Scheme script from the evaluation pane is sent to the Scheme thread.
-- The App has several of its own threads; so you can carry on editing text while scheme is running the latest expression.
+- The App has several of its own threads
+  - so you can carry on editing text while scheme is running the latest expression.
 - A queue of expressions may build up for the scheme thread to execute.
 
 ##### Garbage collection in the App
@@ -129,7 +129,6 @@ Note that whenever a large scheme program is running; it is also collecting garb
 
 There is a thread in the App that asks Scheme to tidy up periodically. 
 
- 
 
 #### Working in the Workspace 
 
@@ -183,7 +182,7 @@ In the scheme library there is a function the GUI uses to evaluate an expression
 
 Some of the functions in this code; are fairly old C code; and some use quite new modern C++ functions; it contains parts written years apart; in different styles; and merged together; this is not ideal; I am working to modernize it slowly.
 
-Obviously writing C++ is not my thing.
+Obviously writing C++ is not my favourite thing.
 
 None the less it is not hard to compile this App; using the visual studio solution. 
 
@@ -203,7 +202,12 @@ I would like to support the threaded version of Scheme; this was tagged as exper
 
 I have written some multi-threaded windows applications before; the combination of windows, threads and C/C++ is not safe. Especially when it comes to *not crashing and losing all of your work*; stability is a feature I value more than speed.
 
+
 Obviously we can run more than one process; the scheme.exe file can run scripts; spawning multiple processes is very possible; running multiple scheme engines in their own threads is also interesting to explore; although it looks difficult.
+
+### Simulated concurrency using timers
+
+The timer based animation functions that run at 60 times a second are good at testing if functions are robust or not.
 
  
 
@@ -211,12 +215,12 @@ Obviously we can run more than one process; the scheme.exe file can run scripts;
 
 #### The ecological imperative for using C++ and Lisp
 
-We should stop killing the planet by running dog slow interpreters on cloud computing super clusters.
+We should stop killing the planet by running dog-slow interpreters on cloud computing super clusters.
 
 ![](https://github.com/alban-read/Scheme-Windows-Tiled-Shell/blob/master/docs/Environmentalism.PNG)
 
 
-Or if we are in business we should 'stop wasting money.'
+Or if we are a commercial business we should 'stop wasting money.'
 
 
 **Performance**
@@ -225,7 +229,7 @@ Cisco Chez Scheme is the products of decades of work; has a fast optimizing comp
 
 The best speed comes from the use of compiled scheme library code; see the user guide; linked from the help page.
 
-Even scheme that is just evaluated at the top level is very fast.
+Even scheme that is just evaluated at the top level is very fast; and likely to be fast enough.
 
 <https://github.com/cisco/ChezScheme>
 
