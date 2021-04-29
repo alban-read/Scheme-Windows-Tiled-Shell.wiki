@@ -27,7 +27,28 @@ The R6RS core of the Chez Scheme language is described in [The Scheme Programmin
 
 ### <a name="implementation">Implementation of this program</a>
 
-**Keeping up to date**
+There are really several parts to this application.
+
+- The Scheme Scripts and Libraries.
+  - Stored in the scripts folder.
+  - These are the parts that easy to change; and represent user programs.
+- The Chez Scheme interpreter
+  - The runtime and garbage collector written in C
+    - Stored in the scheme DLL.
+  - The language and libraries written in scheme
+    - Stored in the scheme boot files.
+  - Created by the Chez Scheme build process.
+- The Windows (Workspace/Shell) Application
+    - Stored in the exe and any related DLLs.
+    - Created by the visual studio project file.
+    - Using Open Source W32cpp library for the views.
+- The Windows operating system
+    - The Windows App is linked to Windows DLLs.
+       - Including Direct 2D etc.
+  
+
+
+**Keeping it all up to date**
 
 - This is the most modern version of the application.
 - The new WebView this uses for documentation is now standard in Windows 10 
