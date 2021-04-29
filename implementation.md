@@ -32,7 +32,7 @@ There are really several parts to this application.
 - The Scheme Scripts and Libraries.
   - Stored in the scripts folder.
   - These are the parts that easy to change; and represent user programs.
-- The Chez Scheme interpreter
+- The Open Source Chez Scheme interpreter
   - The runtime and garbage collector written in C
     - Stored in the scheme DLL.
   - The language and libraries written in scheme
@@ -41,10 +41,13 @@ There are really several parts to this application.
 - The Windows (Workspace/Shell) Application
     - Stored in the exe and any related DLLs.
     - Created by the visual studio project file.
-    - Using Open Source W32cpp library for the views.
-- The Windows operating system
+    - Depends on Open Source Library components.
+- The closed source Windows operating system
     - The Windows App is linked to Windows DLLs.
        - Including Direct 2D etc.
+    - Optional Microsoft components
+       - WebView2.
+
   
 
 
