@@ -95,7 +95,7 @@ Using the Scintilla text editing component with some custom logic.
 - Values that are printed are displayed in the transcript.
 
 
-## The focused pane
+##### The focused pane
 
 The title is dark for the focused pane.
 
@@ -111,15 +111,13 @@ Arrow keys move in the pane.
 
 You can clear a pane with **control-l** (L) as you may expect.
 
-If you type **control-return** the whole focussed pane will be evaluated.
+If you type **control-return** the whole focused pane will be evaluated.
 
-If you type **shift-return** the selected text in a pane will be evaluated.
+If you type **shift-return** the selected text in the focused pane will be evaluated.
 
 This editor has the sort of commands you might expect from a 1990s windows application.
-
-It does not have the sort of commands you may recall from a 1970s vintage teletype. 
-
-Lets not judge one other.
+- It does not have the sort of commands you may recall from a 1970s vintage teletype. 
+- Lets not judge one other.
 
 ##### Zoomable
 
