@@ -24,11 +24,12 @@ These are all scrolling text views.
 
 You can select any expression you want to run; and press **shift+return** to run it.
 
-Or you can run the entire view; using **control+return**.
+Or you can run the entire script in a focused pane; using **control+return**.
 
-The text panes support drag and drop; you can drag a scheme script file for example into a pane.  You can also drag in selected text.
+The text panes support drag and drop; you can drag a scheme script file into the evaluator pane.  
+You can also drag in selected text from another pane or app.
 
-The file menu allows scripts to be loaded and saved using the expression evaluator pane; suitable for small scripts.
+The file menu allows scripts to be loaded and saved to and from the evaluator pane; suitable for small scripts.
 
 Scheme scripts are syntax highlighted and brackets are matched.
 
