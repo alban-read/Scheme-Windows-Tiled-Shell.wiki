@@ -5,8 +5,8 @@
 - Provides a tiled workspace with up to five panes. 
   - based on three text panes
     - evaluator to edit and run scheme.
-    - results, displays the results.
-    - transcript, catches print/output statements.
+    - response, displays the value returned.
+    - transcript, displays any print/output statements.
   - one graphics pane
     - for generating 2D graphics/animations.
   - one documentation pane (HTML view) pane.
@@ -18,7 +18,7 @@ Assuming the default layouts; you enter an expression in the top evaluator pane.
 
 When you execute the expression the results are displayed in the lower pane; any output is printed on the transcript to the right.
 
-The script, its results and its output are separate. 
+The script, its response and its output are separate. 
 
 These are all scrolling text views.
 
@@ -50,11 +50,11 @@ There is a font selection menu.
 
 
 
-### <a name="browser-pane">The browser pane</a>
+### <a name="browser-pane">The Documentation (browser based) pane</a>
 
-This pane exists for application documentation (such as this document.)
+This pane exists for application documentation and reference manuals.
 
-Selecting some text and pressing **shift-return** in the browser pane evaluates the selection.
+Selecting some text in a document and pressing **shift-return** in the browser pane evaluates the selection.
 
 This browser view is potentially fully programmable; but is used here for online documentation. 
 
@@ -67,10 +67,12 @@ This displays an image; created typically by scripts using the Direct 2D based d
 
 This pane exists as way to interactively test scripts that draw 2D images.
 
-Can also be used to create simple 2D games and animations; that can be played back with a compatible player application.
+Can also be used to create simple 2D games and animations; these can also be played back with a compatible player application.
 
 
-There are examples (fern, tree) in the scripts folder; if you drag and drop one onto the evaluator view; then evaluate it; they will draw a sample image.
+There are examples (fern, tree) in the scripts folder.
+
+If you drag and drop a script onto the evaluator view; then evaluate it; these will draw a sample image.
 
 #### <a name="graphics-functions">Graphics functions</a>
 
@@ -82,23 +84,34 @@ Use the Direct2D library; a hardware accelerated; alpha blending graphics librar
 
 #### <a name="text-panes">Text editor panes</a>
 
-These are the main point of the app; these are modern minimal windows editors; with bracket matching; using the Scintilla text editing component with some custom logic. 
+These are the main point of the app.
+
+Using the Scintilla text editing component with some custom logic. 
 
 - Brackets are matched in scheme code as you move the cursor.
 
-- Results from functions are displayed in the results pane.
+- Results from functions are displayed in the response pane.
 
 - Values that are printed are displayed in the transcript.
 
+
+## The focused pane
+
+The title is dark for the focused pane.
+
+Click in a pane to focus on it.
+
+- Text is evaluated from the focused plane.
+- Key strokes are aimed at the focused pane.
 
 
 ##### Commands in the editor pane
 
 Arrow keys move in the pane.
 
-You clear a pane with **control-l** (L) as you may expect.
+You can clear a pane with **control-l** (L) as you may expect.
 
-If you type **control-return** the whole pane will be evaluated.
+If you type **control-return** the whole focussed pane will be evaluated.
 
 If you type **shift-return** the selected text in a pane will be evaluated.
 
