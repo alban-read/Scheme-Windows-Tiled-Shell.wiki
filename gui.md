@@ -36,9 +36,8 @@ Scheme scripts are syntax highlighted and brackets are matched.
 
 **Not a file editor**
 
-- The evaluator pane can be used when working on small scripts and for interacting with Scheme.
-- When working I typically test functions in the evaluator pane; while adding them to a file open in an editor. I use notepad++.
-  - You can load and save scripts into the evaluator pane.
+- The evaluator pane can be used when working on functions, small scripts and for interacting with Scheme.
+- When working I typically test functions in the evaluator pane; while adding them to a file open in an editor. 
 
 #### Programming fonts
 
@@ -49,7 +48,6 @@ Hack, Deja Vu Sans Mono, Droid Sans Mono, ibm3270 otherwise Consolas.
 There is a font selection menu.
 
 
-
 ### <a name="browser-pane">The Documentation (browser based) pane</a>
 
 This pane exists for application documentation and reference manuals.
@@ -57,7 +55,6 @@ This pane exists for application documentation and reference manuals.
 Selecting some text in a document and pressing **shift-return** in the browser pane evaluates the selection.
 
 This browser view is potentially fully programmable; but is used here for online documentation. 
-
 
 ------
 
@@ -130,11 +127,11 @@ This editor has the sort of commands you might expect from a 1990s windows appli
 
 *Be mindful; that some code can run away; and never stop; which may require you to kill the app.*
 
-*Attempts to trap the windows escape key do not always or often succeed*
+*Attempts to trap the windows escape key do not always succeed*
 
 *Try hard to avoid evaluating infinite loops*
 
-In this order (based on probability):-
+##### Short Escape key press
 
 - The app now checks for the escape key in every frame of animations running in the "every timer". 
 - Checks the script queue for pending work; and clears it.
@@ -159,12 +156,15 @@ The combined effect is to :-
 - Cancel any pending work in the queue.
 - Get ready to run new commands.
 
+
+##### Press and hold the Escape Key.
+
 If Scheme is in an infinite loop that never ends; the user can press and hold down escape.
-- A long escape key press will then raise a message box.
+- A long escape key press will raise a message box.
   - The user can choose then to simulate control-c to scheme.
 
 
-**Checking the escape key status**
+**Checking the escape key status in your own functions**
 
 You can also if you wish add your own checks for the escape key in your scripts; although it is not likely to be necessary any longer.
 
