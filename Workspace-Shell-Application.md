@@ -36,6 +36,10 @@ Selecting some text and pressing **shift-return** in the browser pane evaluates 
 
 This browser view is potentially fully programmable; but is used here for online documentation. 
 
+### Fonts
+People like their coding fonts; the application will recognize several common coding fonts, if they are installed.
+
+[Hack is a nice font](https://sourcefoundry.org/hack/)
 
 ------
 
