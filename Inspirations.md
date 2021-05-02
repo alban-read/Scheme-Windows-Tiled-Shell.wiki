@@ -12,6 +12,9 @@ whatever has been done, will be done again."
 - Interactive.
 - Persistent text.
 
+### PowerLisp and Corman Lisp
+- These lisps by Roger Corman have a nice friendly interactive environment.
+
 ### Macintosh Programmers Workbench
 - This was a civilised way to edit and run code.
 
